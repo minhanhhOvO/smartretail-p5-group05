@@ -9,7 +9,7 @@ using namespace std;
 
 // T01: Product structure
 struct Product {
-    int id;
+    string id;
     string name;
     string category;
     string brand;
