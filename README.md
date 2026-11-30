@@ -72,7 +72,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 |-|-|-|
 | Claude | List and distribute tasks equally among members | T16: Task assignment table |
 | ChatGPT | Ask: Empty folders didn't get added? | T15: Repo Skeleton |
-
+| ChatGPT | Ask: Checking code and pseudocode? | T01: Checking code & Psuedocode |
 ### References
 
 - Project assignment: P5 - Similar Product Finder (MiiN-SmartRetail), Fundamentals of Programming (C++).
