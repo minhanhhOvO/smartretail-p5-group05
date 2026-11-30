@@ -4,6 +4,7 @@
 #include <vector>
 #include <sstream>
 #include <cmath>
+#include <fstream>
 
 using namespace std;
 
@@ -70,5 +71,60 @@ bool toTenths(const string& text, int& value) {
     }
 
     value = converted;
+    return true;
+}
+//T02: loadProducts
+bool loadProducts(const string& path, vector<Product>& products) {
+    ifstream file(path);
+    if (!file.is_open()){
+        std::cerr<<"Error: Can't open products.csv";
+        return false;
+    }
+    string line;
+    getline(file, line);
+    int lineNumber = 1;
+    while(getline(file, line)){
+        ++lineNumber;
+        vector<string> f;
+        string field ="";
+        for (size_t i = 0; i < line.size(); ++i){
+            if(line[i]== ','){
+                f.push_back(field);
+                field = "";
+            }
+            else field +=line[i];
+        }
+        f.push_back(field);
+        if (!(f.size() == 6)){
+            std::cerr<<"products.csv: Line "<< lineNumber <<": is missing columns"<<'\n';
+            continue;
+        }
+        Product p;
+        p.id = f[0];
+        p.name = f[1];
+        p.category = f[2];
+        p.brand = f[3];
+        p.price = 0;
+        p.ratingTenths = 0;
+        istringstream priceInput(f[4]);
+        if(!(priceInput>>p.price)||!priceInput.eof()||p.price<0) {
+            cerr<<"products.csv: Line "<< lineNumber <<": contains invalid price"<<'\n';
+            continue;
+        }
+        if(!toTenths(f[5], p.ratingTenths)||p.ratingTenths<0||p.ratingTenths>50){
+            cerr<<"products.csv: Line "<< lineNumber <<": contains invalid rating"<<'\n';
+            continue;
+        }
+        bool exists = false;
+        for (size_t i = 0; i < products.size(); ++i){
+            if(products[i].id == p.id) exists = true;
+        }
+        if(exists){
+            cerr<<"products.csv: Line "<< lineNumber <<": Product already existed"<<'\n';
+            continue;
+        }
+        products.push_back(p);
+    }
+    file.close();
     return true;
 }
