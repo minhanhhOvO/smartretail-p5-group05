@@ -13,7 +13,7 @@ struct Product {
     string name;
     string category;
     string brand;
-    double price;
+    long long price;
     int ratingTenths;
 };
 
