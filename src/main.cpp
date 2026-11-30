@@ -9,24 +9,24 @@ using namespace std;
 
 // T01: Product structure
 struct Product {
-    int id;
+    string id;
     string name;
     string category;
     string brand;
-    double price;
+    long long price;
     int ratingTenths;
 };
 
 // T01: StockItem structure
 struct StockItem {
-    int productId;
+    string productId;
     int quantity;
     string store;
 };
 
 // T01: Match structure
 struct Match {
-    int productId;
+    string productId;
     double sim;
     double stock;
     double adj;

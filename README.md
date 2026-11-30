@@ -42,7 +42,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 ## 6. Task assignment table
 | ID | Task | Function / file | Assignee | Reviewer | Flowchart | PR |
 |-|-|-|-|-|-|-|
-| T01 | struct and change rating | `Product`, `StockItem`, `Match`, `toTenths()` | Khôi | Hùng | yes | # |
+| T01 | struct and change rating | `Product`, `StockItem`, `Match`, `toTenths()` | Khôi | Hùng | yes | #11, #12 |
 | T02 | Read products.csv and check error | `loadProducts()` | Hùng | Đạt | yes | # |
 | T03 | Read inventory.csv and check error | `loadInventory()` | Anh | Hùng | yes | # |
 | T04 | Search functions, find query product, look up stock | `findProduct()`, `stockOf()` | Đạt | Hùng | yes | # |
