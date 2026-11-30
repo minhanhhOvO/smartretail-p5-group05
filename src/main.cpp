@@ -4,7 +4,9 @@
 #include <vector>
 #include <sstream>
 #include <cmath>
+
 using namespace std;
+
 // T01: Product structure
 struct Product {
     int id;
@@ -47,31 +49,26 @@ bool toTenths(const string& text, int& value) {
         return false;
     }
 
-    if (!isfinite(rating) ||
-        rating < 0.0 || rating > 5.0) {
+    // Reject ratings ending with a decimal point
+    size_t lastChar = text.find_last_not_of(" \t\n\r");
+
+    if (lastChar != string::npos && text[lastChar] == '.') {
         return false;
     }
 
+    // Check rating range
+    if (!isfinite(rating) || rating < 0.0 || rating > 5.0) {
+        return false;
+    }
+
+    // Convert rating into tenths
     int converted = static_cast<int>(round(rating * 10));
 
+    // Reject more than one decimal place
     if (abs(rating * 10 - converted) > 1e-9) {
         return false;
     }
 
     value = converted;
     return true;
-}
-
-// Test T01 implementation
-int main() {
-    int ratingValue = 0;
-
-    if (toTenths("4.7", ratingValue)) {
-        cout << "Rating: 4.7" << endl;
-        cout << "Stored value: " << ratingValue << endl;
-    } else {
-        cout << "Invalid rating!" << endl;
-    }
-
-    return 0;
 }
