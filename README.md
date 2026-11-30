@@ -43,7 +43,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | ID | Task | Function / file | Assignee | Reviewer | Flowchart | PR |
 |-|-|-|-|-|-|-|
 | T01 | struct and change rating | `Product`, `StockItem`, `Match`, `toTenths()` | Khôi | Hùng | yes | #11, #12 |
-| T02 | Read products.csv and check error | `loadProducts()` | Hùng | Đạt | yes | # |
+| T02 | Read products.csv and check error | `loadProducts()` | Hùng | Đạt | yes | #14 |
 | T03 | Read inventory.csv and check error | `loadInventory()` | Anh | Hùng | yes | # |
 | T04 | Search functions, find query product, look up stock | `findProduct()`, `stockOf()` | Đạt | Hùng | yes | # |
 | T05 | Sort products by id | `sortProductsById()` | Hùng | Anh | yes | # |
@@ -73,6 +73,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | Claude | List and distribute tasks equally among members | T16: Task assignment table |
 | ChatGPT | Ask: Empty folders didn't get added? | T15: Repo Skeleton |
 | ChatGPT | Ask: Checking code and pseudocode? | T01: Checking code & Psuedocode |
+| Claude | Check flowchart and pseudocode, write code for testing, code for dividing line into columns | T02: loadProducts|
 ### References
 
 - Project assignment: P5 - Similar Product Finder (MiiN-SmartRetail), Fundamentals of Programming (C++).
