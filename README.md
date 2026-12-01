@@ -48,7 +48,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T04 | Search functions, find query product, look up stock | `findProduct()`, `stockOf()` | Đạt | Hùng | yes | # |
 | T05 | Sort products by id | `sortProductsById()` | Hùng | Anh | yes | # |
 | T06 | Compare and sort matches | `comesBefore()`, `sortMatches()` | Hùng | Anh | yes | # |
-| T07 | Similarity score and reasons | `similarity()` **(hàm lõi)** | Đạt | Khôi | yes | # |
+| T07 | Similarity score and reasons | `similarity()` **(hàm lõi)** | Đạt | Khôi | yes | #13 |
 | T08 | Stock adjustment and other stores | `availabilityAdjustment()`, `availableElsewhere()` | Anh | Đạt | yes | # |
 | T09 | Filter, score, rank | `rankMatches()` | Khôi | Đạt | yes | # |
 | T10 | Print full table | `printReport()` | Khôi | Anh | yes | # |
@@ -74,6 +74,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | ChatGPT | Ask: Empty folders didn't get added? | T15: Repo Skeleton |
 | ChatGPT | Ask: Checking code and pseudocode? | T01: Checking code & Psuedocode |
 | Claude | Check flowchart and pseudocode, write code for testing, code for dividing line into columns | T02: loadProducts|
+| Gemini | Check logic, pseudocode, flowchart, and detect errors in PRs | T07: similarity() & T02 review |
 ### References
 
 - Project assignment: P5 - Similar Product Finder (MiiN-SmartRetail), Fundamentals of Programming (C++).
