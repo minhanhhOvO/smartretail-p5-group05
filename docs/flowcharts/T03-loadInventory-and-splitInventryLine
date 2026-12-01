@@ -1,0 +1,92 @@
+# T03 - loadInventory (path, inventory)
+
+![Flowchart T03 loadInventory](T03-loadInventory.drawio.png)
+![Flowchart T03 splitInventoryLine](T03-splitInventoryLine.drawio.png)
+
+### Pseudocode: loadInventory
+
+```text
+START: loadInventory(path, inventory)
+    CLEAR inventory
+    OPEN file at path
+
+    IF file is not open THEN
+        DISPLAY "Error: cannot open inventory file: " + path TO cerr
+        RETURN false
+    END IF
+
+    SET lineNumber = 0
+    IF READ header line from file THEN
+        SET lineNumber = 1
+    END IF
+
+    WHILE READ line from file DO
+        SET lineNumber = lineNumber + 1
+
+        IF line ends with '\r' THEN
+            REMOVE '\r' from line
+        END IF
+
+        IF line is empty THEN
+            CONTINUE to next iteration
+        END IF
+
+        CLEAR fields
+        CALL splitInventoryLine(line, fields)
+
+        IF length of fields != 3 THEN
+            DISPLAY "inventory.csv: Line " + lineNumber + ": expected 3 columns -> skipped" TO cerr
+            CONTINUE to next iteration
+        END IF
+
+        SET item.store = fields[0]
+        SET item.productId = fields[1]
+        SET item.quantity = 0
+
+        IF item.store is empty OR item.productId is empty THEN
+            DISPLAY "inventory.csv: Line " + lineNumber + ": empty store_id or product_id -> skipped" TO cerr
+            CONTINUE to next iteration
+        END IF
+
+        IF parseQuantity(fields[2], item.quantity) is false THEN
+            DISPLAY "inventory.csv: Line " + lineNumber + ": stock is not an integer -> skipped" TO cerr
+            CONTINUE to next iteration
+        END IF
+
+        IF item.quantity < 0 THEN
+            DISPLAY "inventory.csv: Line " + lineNumber + ": negative stock -> skipped" TO cerr
+            CONTINUE to next iteration
+        END IF
+
+        IF hasInventoryEntry(inventory, item.store, item.productId) is true THEN
+            DISPLAY "inventory.csv: Line " + lineNumber + ": duplicate (store_id, product_id) -> skipped" TO cerr
+            CONTINUE to next iteration
+        END IF
+
+        ADD item TO inventory
+    END WHILE
+
+    CLOSE file
+    RETURN true
+END
+```
+### Pseudocode: splitInventoryLine
+```
+START: splitInventoryLine(line, fields)
+    CLEAR fields
+    SET current = ""
+    SET i = 0
+
+    WHILE i < length of line DO
+        IF line[i] == ',' THEN
+            ADD current TO fields
+            SET current = ""
+        ELSE
+            APPEND line[i] TO current
+        END IF
+        SET i = i + 1
+    END WHILE
+
+    ADD current TO fields
+END
+```

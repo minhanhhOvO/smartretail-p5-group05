@@ -37,6 +37,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 - P5 only reads stock for ranking. It does not classify stock alerts and does not compute orders.
 - It does not modify `products.csv` or `inventory.csv`.
 - It does not read any CSV file other than `products.csv` and `inventory.csv`.
+- **Unknown `product_id` in `inventory.csv`:** a line such as `S002,P999,5` (in `data/full`) is not an error. `loadInventory` only validates the line format, so it is loaded, but it never affects ranking because stock is only looked up for products in `products.csv`.
 - It does not use classes, pointers, `new/delete`, inheritance, `map/set`, exceptions, templates, lambdas or `std::sort`.
 
 ## 6. Task assignment table
@@ -44,7 +45,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 |-|-|-|-|-|-|-|
 | T01 | struct and change rating | `Product`, `StockItem`, `Match`, `toTenths()` | Khôi | Hùng | yes | #11, #12 |
 | T02 | Read products.csv and check error | `loadProducts()` | Hùng | Đạt | yes | #14 |
-| T03 | Read inventory.csv and check error | `loadInventory()` | Anh | Hùng | yes | # |
+| T03 | Read inventory.csv and check error | `loadInventory()` | Anh | Hùng | yes | #15 |
 | T04 | Search functions, find query product, look up stock | `findProduct()`, `stockOf()` | Đạt | Hùng | yes | # |
 | T05 | Sort products by id | `sortProductsById()` | Hùng | Anh | yes | # |
 | T06 | Compare and sort matches | `comesBefore()`, `sortMatches()` | Hùng | Anh | yes | # |
@@ -74,6 +75,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | ChatGPT | Ask: Empty folders didn't get added? | T15: Repo Skeleton |
 | ChatGPT | Ask: Checking code and pseudocode? | T01: Checking code & Psuedocode |
 | Claude | Check flowchart and pseudocode, write code for testing, code for dividing line into columns | T02: loadProducts|
+| Claude | Checking code and pseudocode?, Ask: Why we need function splitInventoryLine? | T03: read Inventory.csv and check error |
 ### References
 
 - Project assignment: P5 - Similar Product Finder (MiiN-SmartRetail), Fundamentals of Programming (C++).
