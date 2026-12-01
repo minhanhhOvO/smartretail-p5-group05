@@ -245,6 +245,10 @@ bool loadInventory(const string& path, vector<StockItem>& inventory) {
         } else {
             inventory.push_back(item);
         }
+    }
+    file.close();
+    return true;
+}
 // ==================== T07: Similarity score and reasons ====================
 int similarity(const Product &q, const Product &c, string &reasons)
 {
