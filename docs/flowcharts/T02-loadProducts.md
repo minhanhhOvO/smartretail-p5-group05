@@ -21,6 +21,11 @@ FUNCTION loadProducts(path, products) RETURNS boolean
             CONTINUE with the next line
         END IF
 
+        IF column is empty THEN
+            PRINT to cerr: "Line" + lineNumber + ": Empty columns"
+            CONTINUE with the next line
+        END IF
+
         IF NOT (price is an integer AND price >= 0) THEN
             PRINT to cerr: "Line " + lineNumber + ": Invalid price"
             CONTINUE with the next line

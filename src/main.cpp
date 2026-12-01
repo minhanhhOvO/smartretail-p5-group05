@@ -77,7 +77,7 @@ bool toTenths(const string& text, int& value) {
 bool loadProducts(const string& path, vector<Product>& products) {
     ifstream file(path);
     if (!file.is_open()){
-        std::cerr<<"Error: Can't open products.csv";
+        cerr<<"Error: Can't open products.csv"<<'\n';
         return false;
     }
     string line;
@@ -96,7 +96,7 @@ bool loadProducts(const string& path, vector<Product>& products) {
         }
         f.push_back(field);
         if (!(f.size() == 6)){
-            std::cerr<<"products.csv: Line "<< lineNumber <<": is missing columns"<<'\n';
+            cerr<<"products.csv: Line "<< lineNumber <<": is missing columns"<<'\n';
             continue;
         }
         Product p;
@@ -106,8 +106,12 @@ bool loadProducts(const string& path, vector<Product>& products) {
         p.brand = f[3];
         p.price = 0;
         p.ratingTenths = 0;
+        if(p.id.empty()||p.name.empty()||p.category.empty()||p.brand.empty()){
+            cerr<<"products.csv: Line "<< lineNumber <<": contains empty fields"<<'\n';
+            continue;
+        }
         istringstream priceInput(f[4]);
-        if(!(priceInput>>p.price)||!priceInput.eof()||p.price<0) {
+        if(!(priceInput>>p.price)||!priceInput.eof()||p.price<=0) {
             cerr<<"products.csv: Line "<< lineNumber <<": contains invalid price"<<'\n';
             continue;
         }
@@ -117,7 +121,10 @@ bool loadProducts(const string& path, vector<Product>& products) {
         }
         bool exists = false;
         for (size_t i = 0; i < products.size(); ++i){
-            if(products[i].id == p.id) exists = true;
+            if(products[i].id == p.id){
+            exists = true;
+            break;
+            }
         }
         if(exists){
             cerr<<"products.csv: Line "<< lineNumber <<": Product already existed"<<'\n';
