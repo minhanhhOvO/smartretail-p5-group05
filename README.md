@@ -45,7 +45,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 |-|-|-|-|-|-|-|
 | T01 | struct and change rating | `Product`, `StockItem`, `Match`, `toTenths()` | Khôi | Hùng | yes | #11, #12 |
 | T02 | Read products.csv and check error | `loadProducts()` | Hùng | Đạt | yes | #14 |
-| T03 | Read inventory.csv and check error | `loadInventory()` | Anh | Hùng | yes | #15 #17 |
+| T03 | Read inventory.csv and check error | `loadInventory()` | Anh | Hùng | yes | #15 #17 #20 |
 | T04 | Search functions, find query product, look up stock | `findProduct()`, `stockOf()` | Đạt | Hùng | yes | # |
 | T05 | Sort products by id | `sortProductsById()` | Hùng | Anh | yes | # |
 | T06 | Compare and sort matches | `comesBefore()`, `sortMatches()` | Hùng | Anh | yes | # |
@@ -76,7 +76,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | ChatGPT | Ask: Checking code and pseudocode? | T01: Checking code & Psuedocode |
 | Claude | Check flowchart and pseudocode, write code for testing, code for dividing line into columns | T02: loadProducts|
 | Gemini | Check logic, pseudocode, flowchart, and detect errors in PRs | T07: similarity() & T02 review |
-| Claude | Checking code and pseudocode?, Ask: Why we need function splitInventoryLine? | T03: read Inventory.csv and check error |
+| Claude | Checking code and pseudocode? Ask: Inline helper functions into `loadInventory()` or keep them separate?| T03: read Inventory.csv and check error |
 ### References
 
 - Project assignment: P5 - Similar Product Finder (MiiN-SmartRetail), Fundamentals of Programming (C++).
