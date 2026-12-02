@@ -162,21 +162,12 @@ void splitInventoryLine(const string& line, vector<string>& fields) {
 }
 
 bool parseQuantity(const string& text, int& value) {
-    if (text.empty()) return false;
-    size_t pos = 0;
-    bool negative = false;
-    if (text[0] == '-') {
-        negative = true;
-        pos = 1;
-    }
-    if (pos >= text.size()) return false;
-    if (text.size() - pos > 9) return false;
-    long long result = 0;
-    for (size_t i = pos; i < text.size(); ++i) {
+    if (text.empty() || text.size() > 9) return false;
+    value = 0;
+    for (size_t i = 0; i < text.size(); ++i) {
         if (text[i] < '0' || text[i] > '9') return false;
-        result = result * 10 + (text[i] - '0');
+        value = value * 10 + (text[i] - '0');
     }
-    value = negative ? static_cast<int>(-result) : static_cast<int>(result);
     return true;
 }
 
@@ -199,17 +190,12 @@ bool checkInventoryLine(const vector<string>& fields,
     }
     item.store = fields[0];
     item.productId = fields[1];
-    item.quantity = 0;
     if (item.store.empty() || item.productId.empty()) {
         reason = "empty store_id or product_id";
         return false;
     }
     if (!parseQuantity(fields[2], item.quantity)) {
-        reason = "stock is not an integer";
-        return false;
-    }
-    if (item.quantity < 0) {
-        reason = "negative stock";
+        reason = "stock must be a non-negative integer";
         return false;
     }
     if (hasInventoryEntry(inventory, item.store, item.productId)) {
@@ -227,8 +213,8 @@ bool loadInventory(const string& path, vector<StockItem>& inventory) {
         return false;
     }
     string line;
-    int lineNumber = 0;
-    if (getline(file, line)) lineNumber = 1;      
+    getline(file, line);
+    int lineNumber = 1;
 
     while (getline(file, line)) {
         ++lineNumber;
