@@ -61,7 +61,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T16 | Task assignment table | `README.md` | Anh | Hùng | not needed | #3 |
 | T17 | Test cases table | `tests/test_cases.md` | Khôi | Đạt | not needed | # |
 | T18 | Expected outputs and test script | `tests/expected/`, `tests/run_tests.sh` | Anh | Hùng | not needed | # |
-| T19 | Architecture | `docs/architecture.md` | Hùng | Khôi | not needed | # |
+| T19 | Architecture | `docs/architecture.md` | Hùng | Khôi | not needed | #19 |
 | T20 | Slides | `docs/slides.pdf` | Đạt | Anh | not needed | # |
 | T21 | Setup GitHub repo | GitHub Settings | Anh | - | not needed | - |
 | T22 | Final checklist and tag final | `git tag final` | Anh | - | not needed | - |
@@ -77,6 +77,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | Claude | Check flowchart and pseudocode, write code for testing, code for dividing line into columns | T02: loadProducts|
 | Gemini | Check logic, pseudocode, flowchart, and detect errors in PRs | T07: similarity() & T02 review |
 | Claude | Checking code and pseudocode? Ask: Inline helper functions into `loadInventory()` or keep them separate?| T03: read Inventory.csv and check error |
+| Claude | Ask for a general template to work with | T19: Architecture |
 ### References
 
 - Project assignment: P5 - Similar Product Finder (MiiN-SmartRetail), Fundamentals of Programming (C++).
