@@ -47,7 +47,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T02 | Read products.csv and check error | `loadProducts()` | Hùng | Đạt | yes | #14 |
 | T03 | Read inventory.csv and check error | `loadInventory()` | Anh | Hùng | yes | #15 #17 |
 | T04 | Search functions, find query product, look up stock | `findProduct()`, `stockOf()` | Đạt | Hùng | yes | # |
-| T05 | Sort products by id | `sortProductsById()` | Hùng | Anh | yes | #15 |
+| T05 | Sort products by id | `sortProductsById()` | Hùng | Anh | yes | # |
 | T06 | Compare and sort matches | `comesBefore()`, `sortMatches()` | Hùng | Anh | yes | # |
 | T07 | Similarity score and reasons | `similarity()` **(hàm lõi)** | Đạt | Khôi | yes | #13 |
 | T08 | Stock adjustment and other stores | `availabilityAdjustment()`, `availableElsewhere()` | Anh | Đạt | yes | # |
@@ -61,7 +61,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T16 | Task assignment table | `README.md` | Anh | Hùng | not needed | #3 |
 | T17 | Test cases table | `tests/test_cases.md` | Khôi | Đạt | not needed | # |
 | T18 | Expected outputs and test script | `tests/expected/`, `tests/run_tests.sh` | Anh | Hùng | not needed | # |
-| T19 | Architecture | `docs/architecture.md` | Hùng | Khôi | not needed | # |
+| T19 | Architecture | `docs/architecture.md` | Hùng | Khôi | not needed | #19 |
 | T20 | Slides | `docs/slides.pdf` | Đạt | Anh | not needed | # |
 | T21 | Setup GitHub repo | GitHub Settings | Anh | - | not needed | - |
 | T22 | Final checklist and tag final | `git tag final` | Anh | - | not needed | - |
@@ -77,7 +77,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | Claude | Check flowchart and pseudocode, write code for testing, code for dividing line into columns | T02: loadProducts|
 | Gemini | Check logic, pseudocode, flowchart, and detect errors in PRs | T07: similarity() & T02 review |
 | Claude | Checking code and pseudocode?, Ask: Why we need function splitInventoryLine? | T03: read Inventory.csv and check error |
-|Claude | Check for error | T05: Sort products by id |
+| Claude | Ask for a general template to work with | T19: Architecture |
 ### References
 
 - Project assignment: P5 - Similar Product Finder (MiiN-SmartRetail), Fundamentals of Programming (C++).
