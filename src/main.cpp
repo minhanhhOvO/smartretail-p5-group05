@@ -272,3 +272,16 @@ int similarity(const Product &q, const Product &c, string &reasons)
 
     return sim;
 }
+//T05: sortProductsById
+void sortProductsById(std::vector<Product>& products){
+    int n = static_cast<int>(products.size());
+    for (int pass = 0; pass < n - 1; ++pass) {
+        for (int i = 0; i < n - 1 - pass; ++i) {
+            if(products[i].id > products[i+1].id){
+                Product temp = products[i];
+                products[i] = products[i+1];
+                products[i+1] = temp;
+            }
+        }
+    }
+}
