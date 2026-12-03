@@ -50,7 +50,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T05 | Sort products by id | `sortProductsById()` | Hùng | Anh | yes | # |
 | T06 | Compare and sort matches | `comesBefore()`, `sortMatches()` | Hùng | Anh | yes | # |
 | T07 | Similarity score and reasons | `similarity()` **(hàm lõi)** | Đạt | Khôi | yes | #13 |
-| T08 | Stock adjustment and other stores | `availabilityAdjustment()`, `availableElsewhere()` | Anh | Đạt | yes | # |
+| T08 | Stock adjustment and other stores | `availabilityAdjustment()`, `availableElsewhere()` | Anh | Đạt | yes | #24 |
 | T09 | Filter, score, rank | `rankMatches()` | Khôi | Đạt | yes | # |
 | T10 | Print full table | `printReport()` | Khôi | Anh | yes | # |
 | T11 | Print Top-K | `printTopK()` | Anh | Khôi | yes | # |
@@ -78,6 +78,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | Gemini | Check logic, pseudocode, flowchart, and detect errors in PRs | T07: similarity() & T02 review |
 | Claude | Checking code and pseudocode? Ask: Inline helper functions into `loadInventory()` or keep them separate?| T03: read Inventory.csv and check error |
 | Claude | Ask for a general template to work with | T19: Architecture |
+| Claude | Check error in code, pseudocode and flowchart | T08: Stock adjutsment and other stores |
 ### References
 
 - Project assignment: P5 - Similar Product Finder (MiiN-SmartRetail), Fundamentals of Programming (C++).
