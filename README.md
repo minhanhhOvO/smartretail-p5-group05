@@ -78,6 +78,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | Gemini | Check logic, pseudocode, flowchart, and detect errors in PRs | T07: similarity() & T02 review |
 | Claude | Checking code and pseudocode? Ask: Inline helper functions into `loadInventory()` or keep them separate?| T03: read Inventory.csv and check error |
 | Claude | Ask for a general template to work with | T19: Architecture |
+|Claude | Check for error | T05: Sort products by id |
 ### References
 
 - Project assignment: P5 - Similar Product Finder (MiiN-SmartRetail), Fundamentals of Programming (C++).
