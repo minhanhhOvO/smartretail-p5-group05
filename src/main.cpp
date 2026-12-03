@@ -344,6 +344,7 @@ int stockOf(const vector<StockItem> &inventory, const string &store, const strin
     }
 
     return -1;
+}
 //T05: sortProductsById
 void sortProductsById(std::vector<Product>& products){
     int n = static_cast<int>(products.size());

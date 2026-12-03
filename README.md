@@ -43,13 +43,13 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 ## 6. Task assignment table
 | ID | Task | Function / file | Assignee | Reviewer | Flowchart | PR |
 |-|-|-|-|-|-|-|
-| T01 | struct and change rating | `Product`, `StockItem`, `Match`, `toTenths()` | Khôi | Hùng | yes | #11, #12 |
-| T02 | Read products.csv and check error | `loadProducts()` | Hùng | Đạt | yes | #14 |
-| T03 | Read inventory.csv and check error | `loadInventory()` | Anh | Hùng | yes | #15 #17 #22 |
-| T04 | Search functions, find query product, look up stock | `findProduct()`, `stockOf()` | Đạt | Hùng | yes | #23 |
-| T05 | Sort products by id | `sortProductsById()` | Hùng | Anh | yes | #18, #20 |
+| T01 | struct and change rating | `Product`, `StockItem`, `Match`, `toTenths()` | Khôi | Hùng | yes | [#11](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/11), [#12(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/12) |
+| T02 | Read products.csv and check error | `loadProducts()` | Hùng | Đạt | yes | [#14](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/14) |
+| T03 | Read inventory.csv and check error | `loadInventory()` | Anh | Hùng | yes | [#15](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/15) [#17(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/17) [#22(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/22) |
+| T04 | Search functions, find query product, look up stock | `findProduct()`, `stockOf()` | Đạt | Hùng | yes | [#23](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/23) |
+| T05 | Sort products by id | `sortProductsById()` | Hùng | Anh | yes | [#18](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/18), [#20(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/20) |
 | T06 | Compare and sort matches | `comesBefore()`, `sortMatches()` | Hùng | Anh | yes | # |
-| T07 | Similarity score and reasons | `similarity()` **(hàm lõi)** | Đạt | Khôi | yes | #13 |
+| T07 | Similarity score and reasons | `similarity()` **(hàm lõi)** | Đạt | Khôi | yes | [#13](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/13) |
 | T08 | Stock adjustment and other stores | `availabilityAdjustment()`, `availableElsewhere()` | Anh | Đạt | yes | # |
 | T09 | Filter, score, rank | `rankMatches()` | Khôi | Đạt | yes | # |
 | T10 | Print full table | `printReport()` | Khôi | Anh | yes | # |
@@ -58,14 +58,14 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T13 | Command-line arguments and main flow | `main()` | Đạt | Khôi | yes | # |
 | T14 | (Optional) Export Top-K to CSV | `--export` | Hùng | Anh | yes | # |
 | T15 | Repo skeleton | `.gitignore`, `.github/pull_request_template.md`, `data/` | Hùng | Anh | not needed | #2 |
-| T16 | Task assignment table | `README.md` | Anh | Hùng | not needed | #3 |
+| T16 | Task assignment table | `README.md` | Anh | Hùng | not needed | [#3](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/3) [#8(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/8) |
 | T17 | Test cases table | `tests/test_cases.md` | Khôi | Đạt | not needed | # |
 | T18 | Expected outputs and test script | `tests/expected/`, `tests/run_tests.sh` | Anh | Hùng | not needed | # |
-| T19 | Architecture | `docs/architecture.md` | Hùng | Khôi | not needed | #19 |
+| T19 | Architecture | `docs/architecture.md` | Hùng | Khôi | not needed | [#19](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/19) |
 | T20 | Slides | `docs/slides.pdf` | Đạt | Anh | not needed | # |
 | T21 | Setup GitHub repo | GitHub Settings | Anh | - | not needed | - |
 | T22 | Final checklist and tag final | `git tag final` | Anh | - | not needed | - |
-| T23 | Complete README sections & final AI declaration | `README.md` | Anh | Đạt | not needed | #10 | 
+| T23 | Complete README sections & final AI declaration | `README.md` | Anh | Đạt | not needed | [#10](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/10) | 
 
 ## 7. AI declaration & References
 
@@ -76,7 +76,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | ChatGPT | Ask: Checking code and pseudocode? | T01: Checking code & Psuedocode |
 | Claude | Check flowchart and pseudocode, write code for testing, code for dividing line into columns | T02: loadProducts|
 | Gemini | Check logic, pseudocode, flowchart, and detect errors in PRs | T07: similarity() & T02 review |
-| Claude | Checking code and pseudocode? Ask: Inline helper functions into `loadInventory()` or keep them separate?| T03: read Inventory.csv and check error |
+| Claude | Checking code and pseudocode? Ask: Inline helper functions into `loadInventory()` or keep them separate?, provide a temporary main() to test the input| T03: read Inventory.csv and check error |
 | Claude | Ask for a general template to work with | T19: Architecture |
 |Claude | Check for error | T05: Sort products by id |
 ### References
