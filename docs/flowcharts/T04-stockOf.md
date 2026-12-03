@@ -12,13 +12,10 @@ Pseudocode:
 START stockOf(inventory, store, productId)
     i = 0
     WHILE i < inventory.size()
-        IF storeId == store && productId matches THEN
+        IF storeId == store && productId == productId THEN
             RETURN i
         END IF
         ++i
     END WHILE
     RETURN -1
 END
-```
-
-Integer `/` means integer division for integer operands. Skipping a record continues the current loop.
