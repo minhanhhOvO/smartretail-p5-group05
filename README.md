@@ -47,7 +47,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T02 | Read products.csv and check error | `loadProducts()` | Hùng | Đạt | yes | #14 |
 | T03 | Read inventory.csv and check error | `loadInventory()` | Anh | Hùng | yes | #15 #17 #22 |
 | T04 | Search functions, find query product, look up stock | `findProduct()`, `stockOf()` | Đạt | Hùng | yes | #23 |
-| T05 | Sort products by id | `sortProductsById()` | Hùng | Anh | yes | # |
+| T05 | Sort products by id | `sortProductsById()` | Hùng | Anh | yes | #18, #20 |
 | T06 | Compare and sort matches | `comesBefore()`, `sortMatches()` | Hùng | Anh | yes | # |
 | T07 | Similarity score and reasons | `similarity()` **(hàm lõi)** | Đạt | Khôi | yes | #13 |
 | T08 | Stock adjustment and other stores | `availabilityAdjustment()`, `availableElsewhere()` | Anh | Đạt | yes | # |
