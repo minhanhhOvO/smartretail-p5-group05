@@ -83,30 +83,37 @@ bool toTenths(const string &text, int &value)
     return true;
 }
 
-//T02: loadProducts
-bool loadProducts(const string& path, vector<Product>& products) {
+// T02: loadProducts
+bool loadProducts(const string &path, vector<Product> &products)
+{
     ifstream file(path);
-    if (!file.is_open()){
-        cerr<<"Error: Can't open products.csv"<<'\n';
+    if (!file.is_open())
+    {
+        cerr << "Error: Can't open products.csv" << '\n';
         return false;
     }
     string line;
     getline(file, line);
     int lineNumber = 1;
-    while(getline(file, line)){
+    while (getline(file, line))
+    {
         ++lineNumber;
         vector<string> f;
-        string field ="";
-        for (size_t i = 0; i < line.size(); ++i){
-            if(line[i]== ','){
+        string field = "";
+        for (size_t i = 0; i < line.size(); ++i)
+        {
+            if (line[i] == ',')
+            {
                 f.push_back(field);
                 field = "";
             }
-            else field +=line[i];
+            else
+                field += line[i];
         }
         f.push_back(field);
-        if (!(f.size() == 6)){
-            cerr<<"products.csv: Line "<< lineNumber <<": is missing columns"<<'\n';
+        if (!(f.size() == 6))
+        {
+            cerr << "products.csv: Line " << lineNumber << ": is missing columns" << '\n';
             continue;
         }
         Product p;
@@ -116,28 +123,34 @@ bool loadProducts(const string& path, vector<Product>& products) {
         p.brand = f[3];
         p.price = 0;
         p.ratingTenths = 0;
-        if(p.id.empty()||p.name.empty()||p.category.empty()||p.brand.empty()){
-            cerr<<"products.csv: Line "<< lineNumber <<": contains empty fields"<<'\n';
+        if (p.id.empty() || p.name.empty() || p.category.empty() || p.brand.empty())
+        {
+            cerr << "products.csv: Line " << lineNumber << ": contains empty fields" << '\n';
             continue;
         }
         istringstream priceInput(f[4]);
-        if(!(priceInput>>p.price)||!priceInput.eof()||p.price<=0) {
-            cerr<<"products.csv: Line "<< lineNumber <<": contains invalid price"<<'\n';
+        if (!(priceInput >> p.price) || !priceInput.eof() || p.price <= 0)
+        {
+            cerr << "products.csv: Line " << lineNumber << ": contains invalid price" << '\n';
             continue;
         }
-        if(!toTenths(f[5], p.ratingTenths)||p.ratingTenths<0||p.ratingTenths>50){
-            cerr<<"products.csv: Line "<< lineNumber <<": contains invalid rating"<<'\n';
+        if (!toTenths(f[5], p.ratingTenths) || p.ratingTenths < 0 || p.ratingTenths > 50)
+        {
+            cerr << "products.csv: Line " << lineNumber << ": contains invalid rating" << '\n';
             continue;
         }
         bool exists = false;
-        for (size_t i = 0; i < products.size(); ++i){
-            if(products[i].id == p.id){
-            exists = true;
-            break;
+        for (size_t i = 0; i < products.size(); ++i)
+        {
+            if (products[i].id == p.id)
+            {
+                exists = true;
+                break;
             }
         }
-        if(exists){
-            cerr<<"products.csv: Line "<< lineNumber <<": Product already existed"<<'\n';
+        if (exists)
+        {
+            cerr << "products.csv: Line " << lineNumber << ": Product already existed" << '\n';
             continue;
         }
         products.push_back(p);
@@ -146,69 +159,88 @@ bool loadProducts(const string& path, vector<Product>& products) {
     return true;
 }
 
-//T03: loadInventory
-void splitInventoryLine(const string& line, vector<string>& fields) {
+// T03: loadInventory
+void splitInventoryLine(const string &line, vector<string> &fields)
+{
     fields.clear();
     string current = "";
-    for (size_t i = 0; i < line.size(); ++i) {
-        if (line[i] == ',') {
+    for (size_t i = 0; i < line.size(); ++i)
+    {
+        if (line[i] == ',')
+        {
             fields.push_back(current);
             current = "";
-        } else {
+        }
+        else
+        {
             current += line[i];
         }
     }
     fields.push_back(current);
 }
 
-bool parseQuantity(const string& text, int& value) {
-    if (text.empty() || text.size() > 9) return false;
+bool parseQuantity(const string &text, int &value)
+{
+    if (text.empty() || text.size() > 9)
+        return false;
     value = 0;
-    for (size_t i = 0; i < text.size(); ++i) {
-        if (text[i] < '0' || text[i] > '9') return false;
+    for (size_t i = 0; i < text.size(); ++i)
+    {
+        if (text[i] < '0' || text[i] > '9')
+            return false;
         value = value * 10 + (text[i] - '0');
     }
     return true;
 }
 
-bool hasInventoryEntry(const vector<StockItem>& inventory,
-                       const string& store, const string& productId) {
-    for (size_t i = 0; i < inventory.size(); ++i) {
-        if (inventory[i].store == store && inventory[i].productId == productId) {
+bool hasInventoryEntry(const vector<StockItem> &inventory,
+                       const string &store, const string &productId)
+{
+    for (size_t i = 0; i < inventory.size(); ++i)
+    {
+        if (inventory[i].store == store && inventory[i].productId == productId)
+        {
             return true;
         }
     }
     return false;
 }
 
-bool checkInventoryLine(const vector<string>& fields,
-                        const vector<StockItem>& inventory,
-                        StockItem& item, string& reason) {
-    if (fields.size() != 3) {
+bool checkInventoryLine(const vector<string> &fields,
+                        const vector<StockItem> &inventory,
+                        StockItem &item, string &reason)
+{
+    if (fields.size() != 3)
+    {
         reason = "expected 3 columns";
         return false;
     }
     item.store = fields[0];
     item.productId = fields[1];
-    if (item.store.empty() || item.productId.empty()) {
+    if (item.store.empty() || item.productId.empty())
+    {
         reason = "empty store_id or product_id";
         return false;
     }
-    if (!parseQuantity(fields[2], item.quantity)) {
+    if (!parseQuantity(fields[2], item.quantity))
+    {
         reason = "stock must be a non-negative integer";
         return false;
     }
-    if (hasInventoryEntry(inventory, item.store, item.productId)) {
+    if (hasInventoryEntry(inventory, item.store, item.productId))
+    {
         reason = "duplicate (store_id, product_id)";
         return false;
     }
     return true;
 }
 
-bool loadInventory(const string& path, vector<StockItem>& inventory) {
+bool loadInventory(const string &path, vector<StockItem> &inventory)
+{
     inventory.clear();
     ifstream file(path);
-    if (!file.is_open()) {
+    if (!file.is_open())
+    {
         cerr << "Error: cannot open inventory file: " << path << endl;
         return false;
     }
@@ -216,19 +248,25 @@ bool loadInventory(const string& path, vector<StockItem>& inventory) {
     getline(file, line);
     int lineNumber = 1;
 
-    while (getline(file, line)) {
+    while (getline(file, line))
+    {
         ++lineNumber;
-        if (!line.empty() && line[line.size() - 1] == '\r') line.erase(line.size() - 1);
-        if (line.empty()) continue;
+        if (!line.empty() && line[line.size() - 1] == '\r')
+            line.erase(line.size() - 1);
+        if (line.empty())
+            continue;
 
         vector<string> fields;
         splitInventoryLine(line, fields);
 
         StockItem item;
         string reason;
-        if (!checkInventoryLine(fields, inventory, item, reason)) {
+        if (!checkInventoryLine(fields, inventory, item, reason))
+        {
             cerr << "inventory.csv: Line " << lineNumber << ": " << reason << " -> skipped" << endl;
-        } else {
+        }
+        else
+        {
             inventory.push_back(item);
         }
     }
@@ -271,4 +309,39 @@ int similarity(const Product &q, const Product &c, string &reasons)
     }
 
     return sim;
+}
+// ==================== T04: Search functions ====================
+int findProduct(const vector<Product> &products, const string &id, int left, int right)
+{
+    if (left > right)
+    {
+        return -1;
+    }
+
+    int middle = left + (right - left) / 2;
+
+    if (products[middle].id == id)
+    {
+        return middle;
+    }
+
+    if (id < products[middle].id)
+    {
+        return findProduct(products, id, left, middle - 1);
+    }
+
+    return findProduct(products, id, middle + 1, right);
+}
+
+int stockOf(const vector<StockItem> &inventory, const string &store, const string &productId)
+{
+    for (size_t i = 0; i < inventory.size(); ++i)
+    {
+        if (inventory[i].store == store && inventory[i].productId == productId)
+        {
+            return static_cast<int>(i);
+        }
+    }
+
+    return -1;
 }
