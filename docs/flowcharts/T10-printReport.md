@@ -1,3 +1,5 @@
+![Flowchart T10 printTopK](T10-printReport.drawio)
+![Flowchart T10 printTopK](T10-formatPrice.drawio)
 FUNCTION printReport(query, matches, store, hasMaxPrice, excluded)
     PRINT "QUERY"
     PRINT query information
