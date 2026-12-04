@@ -442,22 +442,3 @@ void printTopK(const vector<Match> &ranked, int k, const string &store,
    }
    printDropNote(ranked);
 }
-int main()
-{
-    vector<StockItem> inventory = {
-        {"P001", 8, "S001"},
-        {"P002", 2, "S001"},
-        {"P003", 0, "S001"},
-        {"P003", 5, "S002"}
-    };
-
-    vector<Match> ranked = {
-        {Product(), "P001", "Nike Pegasus 41", 8.5, 8, 0, 8.5, "same brand"},
-        {Product(), "P002", "Adidas Ultraboost 5", 7.5, 2, 0, 7.5, "same category"},
-        {Product(), "P003", "Nike Vomero 18", 9.5, 0, 0, 4.5, "same brand"}
-    };
-
-    printTopK(ranked, 3, "S001", inventory);
-
-    return 0;
-}
