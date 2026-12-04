@@ -12,7 +12,7 @@ START comesBefore(a, b)
     RETURN a.sim > b.sim
   END IF
   IF a.product.ratingTenths != b.product.ratingTenths
-    RETURN product.ratingTenths > b.product.ratingTenths
+    RETURN a.product.ratingTenths > b.product.ratingTenths
   END IF
   RETURN a.product.id < b.product.id
 END
@@ -31,9 +31,9 @@ START sortMatches(matches)
         i = 0
         WHILE i < n - 1 - pass DO
             IF comesBefore(matches[i + 1], matches[i]) returns is true THEN 
-                temp = products[i]
-                products[i] = products[i + 1]
-                products[i + 1] = temp
+                temp = matches[i]
+                matches[i] = matches[i + 1]
+                matches[i + 1] = temp
             END IF
             i = i + 1
         END WHILE
