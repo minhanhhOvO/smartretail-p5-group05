@@ -30,12 +30,14 @@ struct StockItem
 // T01: Match structure
 struct Match
 {
+    Product product;
     string productId;
+    string name;
     double sim;
     double stock;
     double adj;
     double finalScore;
-    vector<string> reasons;
+    string reasons;
 };
 
 // Convert rating text into an integer representing tenths
@@ -377,4 +379,83 @@ void sortProductsById(std::vector<Product>& products){
             }
         }
     }
+}
+// T09: Rank Matches
+// T09: Compare matches
+bool comesBefore(const Match& a, const Match& b)
+{
+    return a.finalScore > b.finalScore;
+}
+
+// T09: Sort matches
+void sortMatches(vector<Match>& matches)
+{
+    int n = static_cast<int>(matches.size());
+
+    for (int pass = 0; pass < n - 1; ++pass)
+    {
+        for (int i = 0; i < n - 1 - pass; ++i)
+        {
+            if (comesBefore(matches[i + 1], matches[i]))
+            {
+                Match temp = matches[i];
+                matches[i] = matches[i + 1];
+                matches[i + 1] = temp;
+            }
+        }
+    }
+}
+
+// T09: Rank matches
+vector<Match> rankMatches(
+    const Product& query,
+    const vector<Product>& products,
+    const vector<StockItem>& inventory,
+    const string& store,
+    bool hasMaxPrice,
+    long long maxPrice,
+    const string& brand,
+    int& excluded
+)
+{
+    vector<Match> matches;
+    excluded = 0;
+
+    for (size_t i = 0; i < products.size(); ++i)
+    {
+        const Product& p = products[i];
+
+        if (p.id == query.id)
+            continue;
+
+        if (hasMaxPrice && p.price > maxPrice)
+        {
+            ++excluded;
+            continue;
+        }
+
+        if (!brand.empty() && p.brand != brand)
+            continue;
+
+        Match m;
+        m.product = p;
+        m.productId = p.id;
+        m.name = p.name;
+        m.sim = similarity(query, p, m.reasons);
+
+        int stockIndex = stockOf(inventory, store, p.id);
+
+        m.stock = (stockIndex == -1)
+            ? 0
+            : inventory[stockIndex].quantity;
+        m.adj = availabilityAdjustment(
+            static_cast<int>(m.stock)
+        );
+
+        m.finalScore = m.sim + m.adj;
+        matches.push_back(m);
+    }
+
+    sortMatches(matches);
+    return matches;
 }
