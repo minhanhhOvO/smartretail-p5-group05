@@ -30,12 +30,13 @@ struct StockItem
 // T01: Match structure
 struct Match
 {
+    Product product;
     string productId;
     double sim;
     double stock;
     double adj;
     double finalScore;
-    vector<string> reasons;
+    string reasons;
 };
 
 // Convert rating text into an integer representing tenths
@@ -354,6 +355,34 @@ void sortProductsById(std::vector<Product>& products){
                 Product temp = products[i];
                 products[i] = products[i+1];
                 products[i+1] = temp;
+            }
+        }
+    }
+}
+
+// T06: comesBefore
+bool comesBefore(const Match& a, const Match& b) {
+    if (a.finalScore != b.finalScore) {
+        return a.finalScore > b.finalScore;
+    }
+    if (a.sim != b.sim) {
+        return a.sim > b.sim;
+    }
+    if (a.product.ratingTenths != b.product.ratingTenths) {
+        return a.product.ratingTenths > b.product.ratingTenths;
+    }
+    return a.product.id < b.product.id;
+}
+
+// T06: sortMatches
+void sortMatches(vector<Match>& matches) {
+    int n = static_cast<int>(matches.size());
+    for (int pass = 0; pass < n - 1; ++pass) {
+        for (int i = 0; i < n - 1 - pass; ++i) {
+            if (comesBefore(matches[i + 1], matches[i])) { 
+                Match temp = matches[i];
+                matches[i] = matches[i + 1];
+                matches[i + 1] = temp;
             }
         }
     }
