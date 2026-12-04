@@ -329,6 +329,7 @@ vector<string> availableElsewhere(const vector<StockItem>& inventory,
         }
     }
     return stores;
+}
 // ==================== T04: Search functions ====================
 int findProduct(const vector<Product> &products, const string &id, int left, int right)
 {
