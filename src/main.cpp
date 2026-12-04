@@ -30,12 +30,14 @@ struct StockItem
 // T01: Match structure
 struct Match
 {
+    Product product;
     string productId;
+    string name;
     double sim;
     double stock;
     double adj;
     double finalScore;
-    vector<string> reasons;
+    string reasons;
 };
 
 // Convert rating text into an integer representing tenths
