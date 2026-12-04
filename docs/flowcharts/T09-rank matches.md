@@ -1,3 +1,5 @@
+![Flowcharts T09 printTopK](T09-rank-matches.drawio.png)
+```text
 FUNCTION rankMatches(query, products, inventory, store,
                      hasMaxPrice, maxPrice, brand, excluded)
 
@@ -47,6 +49,7 @@ FUNCTION rankMatches(query, products, inventory, store,
         ADD m to matches
 
     END FOR
+```
 
     CALL sortMatches(matches)
     RETURN matches
