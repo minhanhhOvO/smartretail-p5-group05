@@ -30,12 +30,14 @@ struct StockItem
 // T01: Match structure
 struct Match
 {
+    Product product;
     string productId;
+    string name;
     double sim;
     double stock;
     double adj;
     double finalScore;
-    vector<string> reasons;
+    string reasons;
 };
 
 // Convert rating text into an integer representing tenths
@@ -309,6 +311,26 @@ int similarity(const Product &q, const Product &c, string &reasons)
     }
 
     return sim;
+}
+
+// T08: Stock adjustment and other stores
+int availabilityAdjustment(int stock) {
+    if (stock <= 0) return -5;  
+    if (stock <= 2) return 0;
+    return 1;
+}
+
+vector<string> availableElsewhere(const vector<StockItem>& inventory,
+                                  const string& store, const string& productId) {
+    vector<string> stores;
+    for (size_t i = 0; i < inventory.size(); ++i) {
+        if (inventory[i].productId == productId &&
+            inventory[i].store != store &&
+            inventory[i].quantity >= 1) {
+            stores.push_back(inventory[i].store);
+        }
+    }
+    return stores;
 }
 // ==================== T04: Search functions ====================
 int findProduct(const vector<Product> &products, const string &id, int left, int right)
