@@ -52,7 +52,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T07 | Similarity score and reasons | `similarity()` **(hàm lõi)** | Đạt | Khôi | yes | [#13](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/13) |
 | T08 | Stock adjustment and other stores | `availabilityAdjustment()`, `availableElsewhere()` | Anh | Đạt | yes | [#24](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/24) |
 | T09 | Filter, score, rank | `rankMatches()` | Khôi | Đạt | yes | # |
-| T10 | Print full table | `printReport()` | Khôi | Anh | yes | # |
+| T10 | Print full table | `printReport()` | Khôi | Anh | yes | [#31](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/31) |
 | T11 | Print Top-K | `printTopK()` | Anh | Khôi | yes | # |
 | T12 | Best substitute by store | `printBestSubstitutes()` | Anh | Hùng | yes | # |
 | T13 | Command-line arguments and main flow | `main()` | Đạt | Khôi | yes | # |
@@ -80,6 +80,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | Claude | Ask for a general template to work with | T19: Architecture |
 | Claude | Check error in code, pseudocode and flowchart, Provided a temporary main() to test the input| T08: Stock adjutsment and other stores |
 |Claude | Check for error | T05: Sort products by id |
+| ChatGPT | Previewing and checking errors | T10: Check C++ code and flowchart |
 ### References
 
 - Project assignment: P5 - Similar Product Finder (MiiN-SmartRetail), Fundamentals of Programming (C++).
