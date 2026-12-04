@@ -45,7 +45,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 |-|-|-|-|-|-|-|
 | T01 | struct and change rating | `Product`, `StockItem`, `Match`, `toTenths()` | Khôi | Hùng | yes | [#11](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/11), [#12(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/12) |
 | T02 | Read products.csv and check error | `loadProducts()` | Hùng | Đạt | yes | [#14](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/14) |
-| T03 | Read inventory.csv and check error | `loadInventory()` | Anh | Hùng | yes | [#15](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/15) [#17(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/17) [#22(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/22) |
+| T03 | Read inventory.csv and check error | `loadInventory()`, `checkInventoryLine()`, `parseQuantity()`, `hasInventoryEntry()` | Anh | Hùng | yes | [#15](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/15) [#17(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/17) [#22(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/22) |
 | T04 | Search functions, find query product, look up stock | `findProduct()`, `stockOf()` | Đạt | Hùng | yes | [#23](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/23) |
 | T05 | Sort products by id | `sortProductsById()` | Hùng | Anh | yes | [#18](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/18), [#20(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/20) |
 | T06 | Compare and sort matches | `comesBefore()`, `sortMatches()` | Hùng | Anh | yes | # |
@@ -53,7 +53,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T08 | Stock adjustment and other stores | `availabilityAdjustment()`, `availableElsewhere()` | Anh | Đạt | yes | [#24](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/24) |
 | T09 | Filter, score, rank | `rankMatches()` | Khôi | Đạt | yes | # |
 | T10 | Print full table | `printReport()` | Khôi | Anh | yes | # |
-| T11 | Print Top-K | `printTopK()` | Anh | Khôi | yes | # |
+| T11 | Print Top-K | `printTopK()`, `printDropNote()`, `printOtherStores` | Anh | Khôi | yes | # |
 | T12 | Best substitute by store | `printBestSubstitutes()` | Anh | Hùng | yes | # |
 | T13 | Command-line arguments and main flow | `main()` | Đạt | Khôi | yes | # |
 | T14 | (Optional) Export Top-K to CSV | `--export` | Hùng | Anh | yes | # |
@@ -80,6 +80,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | Claude | Ask for a general template to work with | T19: Architecture |
 | Claude | Check error in code, pseudocode and flowchart, Provided a temporary main() to test the input| T08: Stock adjutsment and other stores |
 |Claude | Check for error | T05: Sort products by id |
+| Claude | Check error in code, pseudocode and flowchart, Provided a temporary main() to test the input| T11: printTopK |
 ### References
 
 - Project assignment: P5 - Similar Product Finder (MiiN-SmartRetail), Fundamentals of Programming (C++).
