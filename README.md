@@ -51,7 +51,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T06 | Compare and sort matches | `comesBefore()`, `sortMatches()` | Hùng | Anh | yes | # |
 | T07 | Similarity score and reasons | `similarity()` **(hàm lõi)** | Đạt | Khôi | yes | [#13](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/13) |
 | T08 | Stock adjustment and other stores | `availabilityAdjustment()`, `availableElsewhere()` | Anh | Đạt | yes | [#24](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/24) |
-| T09 | Filter, score, rank | `rankMatches()` | Khôi | Đạt | yes | #28 |
+| T09 | Filter, score, rank | `rankMatches()` | Khôi | Đạt | yes | [#28](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/28) |
 | T10 | Print full table | `printReport()` | Khôi | Anh | yes | # |
 | T11 | Print Top-K | `printTopK()` | Anh | Khôi | yes | # |
 | T12 | Best substitute by store | `printBestSubstitutes()` | Anh | Hùng | yes | # |
