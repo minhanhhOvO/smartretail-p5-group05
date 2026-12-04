@@ -380,3 +380,67 @@ void sortProductsById(std::vector<Product>& products){
         }
     }
 }
+// T10: printReport
+string formatPrice(long long price)
+{
+    string s = to_string(price);
+
+    for (int i = static_cast<int>(s.size()) - 3; i > 0; i -= 3)
+    {
+        s.insert(i, ",");
+    }
+
+    return s;
+}
+
+// T10: Print search report
+void printReport(
+    const Product& query,
+    const vector<Match>& matches,
+    const string& store,
+    bool hasMaxPrice,
+    int excluded
+)
+{
+    cout << "\n------ SEARCH REPORT ------\n";
+
+    // Print query information
+    cout << "QUERY: " << query.name << endl;
+    cout << "Product ID: " << query.id << endl;
+    cout << "Category: " << query.category << endl;
+    cout << "Brand: " << query.brand << endl;
+    cout << "Store: " << store << endl;
+
+    cout << "\n------ MATCH RESULTS ------\n";
+
+    if (matches.empty())
+    {
+        cout << "No matches found.\n";
+    }
+
+    for (size_t i = 0; i < matches.size(); ++i)
+    {
+        const Match& m = matches[i];
+
+        cout << "\nRank: " << i + 1 << endl;
+        cout << "Product: " << m.name << endl;
+        cout << "Product ID: " << m.productId << endl;
+        cout << "Price: " << formatPrice(m.product.price) << endl;
+        cout << "Similarity: " << m.sim << endl;
+        cout << "Stock: " << m.stock << endl;
+        cout << "Adjustment: " << m.adj << endl;
+        cout << "Final Score: " << m.finalScore << endl;
+        cout << "Reasons: " << m.reasons << endl;
+
+        if (m.stock <= 0)
+        {
+            cout << "<< OUT OF STOCK\n";
+        }
+    }
+
+    if (hasMaxPrice)
+    {
+        cout << "\nExcluded: " << excluded << endl;
+    }
+    cout << "=========\n";
+}
