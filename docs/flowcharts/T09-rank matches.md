@@ -1,4 +1,4 @@
-![Flowchart T09 rankMatches](T09-rank-matches.drawio.png)
+
 ```text
 FUNCTION rankMatches(query, products, inventory, store,
                      hasMaxPrice, maxPrice, brand, excluded)
