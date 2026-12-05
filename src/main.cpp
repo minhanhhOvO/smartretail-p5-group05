@@ -651,3 +651,190 @@ void printBestSubstitutes(const Product &query, const vector<Product> &products,
         cout << endl;
     }
 }
+
+// ==================== T13: Command-line arguments and main flow ====================
+struct Options
+{
+    string folder;
+    string productId;
+    string storeId;
+    int k;
+    bool hasMaxPrice;
+    long long maxPrice;
+    string brand;
+    bool exportRequested;
+    string exportPath;
+};
+
+bool parsePositiveInt(const string &text, int &value)
+{
+    if (text.empty())
+        return false;
+    istringstream input(text);
+    long long parsed = 0;
+    if (!(input >> parsed) || !input.eof() || parsed <= 0 || parsed > 1000000000LL)
+    {
+        return false;
+    }
+    value = static_cast<int>(parsed);
+    return true;
+}
+
+bool parsePositiveLongLong(const string &text, long long &value)
+{
+    if (text.empty())
+        return false;
+    istringstream input(text);
+    long long parsed = 0;
+    if (!(input >> parsed) || !input.eof() || parsed <= 0)
+    {
+        return false;
+    }
+    value = parsed;
+    return true;
+}
+
+void printUsage()
+{
+    cerr << "Usage: p5 <data_folder> <product_id> [store_id] [K] [max_price] "
+         << "[--brand <brand>] [--export <file.csv>]" << '\n';
+}
+
+bool parseArguments(int argc, char *argv[], Options &options)
+{
+    options.folder = "";
+    options.productId = "";
+    options.storeId = "S001";
+    options.k = 3;
+    options.hasMaxPrice = false;
+    options.maxPrice = 0;
+    options.brand = "";
+    options.exportRequested = false;
+    options.exportPath = "";
+
+    vector<string> positional;
+    for (int i = 1; i < argc; ++i)
+    {
+        string arg = argv[i];
+        if (arg == "--brand")
+        {
+            if (i + 1 >= argc)
+            {
+                cerr << "Error: --brand requires a value." << '\n';
+                printUsage();
+                return false;
+            }
+            options.brand = argv[++i];
+            if (options.brand.empty())
+            {
+                cerr << "Error: --brand value cannot be empty." << '\n';
+                return false;
+            }
+        }
+        else if (arg == "--export")
+        {
+            if (i + 1 >= argc)
+            {
+                cerr << "Error: --export requires a file path." << '\n';
+                printUsage();
+                return false;
+            }
+            options.exportRequested = true;
+            options.exportPath = argv[++i];
+            if (options.exportPath.empty())
+            {
+                cerr << "Error: --export path cannot be empty." << '\n';
+                return false;
+            }
+        }
+        else if (!arg.empty() && arg[0] == '-')
+        {
+            cerr << "Error: Unknown option: " << arg << '\n';
+            printUsage();
+            return false;
+        }
+        else
+        {
+            positional.push_back(arg);
+        }
+    }
+
+    if (positional.size() < 2 || positional.size() > 5)
+    {
+        cerr << "Error: Invalid number of positional arguments." << '\n';
+        printUsage();
+        return false;
+    }
+
+    options.folder = positional[0];
+    options.productId = positional[1];
+
+    if (positional.size() >= 3)
+    {
+        options.storeId = positional[2];
+    }
+    if (positional.size() >= 4)
+    {
+        if (!parsePositiveInt(positional[3], options.k))
+        {
+            cerr << "Error: Invalid K value: " << positional[3] << '\n';
+            return false;
+        }
+    }
+    if (positional.size() >= 5)
+    {
+        if (!parsePositiveLongLong(positional[4], options.maxPrice))
+        {
+            cerr << "Error: Invalid max_price value: " << positional[4] << '\n';
+            return false;
+        }
+        options.hasMaxPrice = true;
+    }
+
+    return true;
+}
+
+int main(int argc, char *argv[])
+{
+    Options options;
+    if (!parseArguments(argc, argv, options))
+    {
+        return 1;
+    }
+
+    vector<Product> products;
+    vector<StockItem> inventory;
+
+    if (!loadProducts(options.folder + "/products.csv", products))
+    {
+        return 1;
+    }
+
+    sortProductsById(products);
+
+    if (!loadInventory(options.folder + "/inventory.csv", inventory))
+    {
+        return 1;
+    }
+
+    int position = findProduct(products, options.productId, 0,
+                               static_cast<int>(products.size()) - 1);
+    if (position < 0)
+    {
+        cerr << "Error: Query product not found: " << options.productId << '\n';
+        return 1;
+    }
+
+    const Product &query = products[position];
+    int excluded = 0;
+    vector<Match> matches = rankMatches(
+        query, products, inventory, options.storeId,
+        options.hasMaxPrice, options.maxPrice, options.brand, excluded);
+
+    printReport(query, matches, options.storeId, options.hasMaxPrice, excluded);
+    printTopK(matches, options.k, options.storeId, inventory);
+    printBestSubstitutes(query, products, inventory, options.storeId,
+                         options.hasMaxPrice, options.maxPrice, options.brand);
+
+    return 0;
+}
