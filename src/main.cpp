@@ -381,19 +381,6 @@ void sortProductsById(std::vector<Product>& products){
         }
     }
 }
-// T10: printReport
-string formatPrice(long long price)
-{
-    string s = to_string(price);
-
-    for (int i = static_cast<int>(s.size()) - 3; i > 0; i -= 3)
-    {
-        s.insert(i, ",");
-    }
-
-    return s;
-}
-
 
  // T10: Format price with thousands separators
 string formatPrice(long long price)
