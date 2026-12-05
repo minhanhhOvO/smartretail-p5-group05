@@ -10,7 +10,7 @@ Pseudocode:
 FUNCTION printTopK(ranked, k, store, inventory)
     SET shown = MIN(ranked.size(), k)
 
-    IF shown = 0 THEN
+    IF shown <= 0 THEN
         DISPLAY "No similar products found."
         RETURN
     END IF
@@ -20,8 +20,8 @@ FUNCTION printTopK(ranked, k, store, inventory)
     FOR i = 0 TO shown - 1
         SET m = ranked[i]
 
-        DISPLAY i + 1, ". ", m.productId, " ",
-                m.name, " ", m.finalScore, " pts "
+        DISPLAY i + 1, ". ", m.product.id, " ",
+                m.product.name, " ", m.finalScore, " pts "
 
         IF m.stock <= 0 THEN
             DISPLAY "OUT OF STOCK - pre-order"
@@ -31,10 +31,10 @@ FUNCTION printTopK(ranked, k, store, inventory)
             DISPLAY m.stock, " in stock"
         END IF
 
-        DISPLAY "reasons: ", m.reasons
+        DISPLAY "   reasons: ", m.reasons
 
         IF m.stock <= 0 THEN
-            CALL printOtherStores(inventory, store, m.productId)
+            CALL printOtherStores(inventory, store, m.product.id)
         END IF
     END FOR
 
@@ -51,6 +51,10 @@ Output: Displays a note if the most similar product is out of stock and ranked b
 Pseudocode:
 ```text
 FUNCTION printDropNote(ranked)
+    IF ranked is empty THEN
+        RETURN
+    END IF
+
     SET best = 0
 
     FOR i = 1 TO ranked.size() - 1
@@ -60,7 +64,7 @@ FUNCTION printDropNote(ranked)
     END FOR
 
     IF ranked[best].stock <= 0 AND best > 0 THEN
-        DISPLAY "Note: ", ranked[best].productId,
+        DISPLAY "Note: ", ranked[best].product.id,
                 " is the most similar (", ranked[best].sim,
                 "/10) but drops to rank ", best + 1,
                 " because it is out of stock."
@@ -79,16 +83,16 @@ Pseudocode:
 FUNCTION printOtherStores(inventory, store, productId)
     SET others = availableElsewhere(inventory, store, productId)
 
-    DISPLAY "in stock at: "
+    DISPLAY "   in stock at: "
 
     IF others is empty THEN
         DISPLAY "no other store"
     ELSE
-        FOR each store in others
-            IF store is not the first store THEN
+        FOR j = 0 TO others.size() - 1
+            IF j > 0 THEN
                 DISPLAY ", "
             END IF
-            DISPLAY store
+            DISPLAY others[j]
         END FOR
     END IF
 

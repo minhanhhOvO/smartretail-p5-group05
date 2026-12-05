@@ -405,12 +405,14 @@ void printOtherStores(const vector<StockItem> &inventory,
 
 void printDropNote(const vector<Match> &ranked)
 {
-   int best = 0;
+    if (ranked.empty())
+        return;
+    int best = 0;
    for (int i = 1; i < static_cast<int>(ranked.size()); ++i)
        if (ranked[i].sim > ranked[best].sim)
            best = i;
    if (ranked[best].stock <= 0 && best > 0)
-       cout << "Note: " << ranked[best].productId << " is the most similar ("
+       cout << "Note: " << ranked[best].product.id << " is the most similar ("
             << ranked[best].sim << "/10) but drops to rank " << (best + 1)
             << " because it is out of stock." << endl;
 }
@@ -419,7 +421,7 @@ void printTopK(const vector<Match> &ranked, int k, const string &store,
               const vector<StockItem> &inventory)
 {
    int shown = static_cast<int>(ranked.size()) < k ? static_cast<int>(ranked.size()) : k;
-   if (shown == 0)
+   if (shown <= 0)
    {
        cout << "No similar products found." << endl;
        return;
@@ -428,7 +430,7 @@ void printTopK(const vector<Match> &ranked, int k, const string &store,
    for (int i = 0; i < shown; ++i)
    {
        const Match &m = ranked[i];
-       cout << (i + 1) << ". " << m.productId << " " << m.name << " "
+       cout << (i + 1) << ". " << m.product.id << " " << m.product.name << " "
             << m.finalScore << " pts ";
        if (m.stock <= 0)
            cout << "OUT OF STOCK - pre-order";
@@ -439,7 +441,7 @@ void printTopK(const vector<Match> &ranked, int k, const string &store,
        cout << endl;
        cout << "   reasons: " << m.reasons << endl;
        if (m.stock <= 0)
-           printOtherStores(inventory, store, m.productId);
+           printOtherStores(inventory, store, m.product.id);
    }
    printDropNote(ranked);
 }
