@@ -563,17 +563,15 @@ string resolveDataPath(const string &relativePath)
 
 int main(int argc, char *argv[])
 {
-    // Tự động dò tìm file dữ liệu trong data/full/ hoặc data/
+    
     string productsPath = resolveDataPath("data/full/products.csv");
-    string inventoryPath = resolveDataPath("data/full/inventory.txt");
+    string inventoryPath = resolveDataPath("data/full/inventory.csv");
 
-    // Nếu không có thư mục full/, thử tìm trực tiếp trong data/
     if (!ifstream(productsPath).is_open())
         productsPath = resolveDataPath("data/products.csv");
     if (!ifstream(inventoryPath).is_open())
-        inventoryPath = resolveDataPath("data/inventory.txt");
+        inventoryPath = resolveDataPath("data/inventory.csv");
 
-    // Tham số mặc định để chạy test nhanh
     string queryId = "P001";
     string store = "HCM";
     bool hasMaxPrice = false;
