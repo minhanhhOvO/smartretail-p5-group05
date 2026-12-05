@@ -48,7 +48,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T03 | Read inventory.csv and check error | `loadInventory()` | Anh | Hùng | yes | [#15](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/15) [#17(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/17) [#22(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/22) |
 | T04 | Search functions, find query product, look up stock | `findProduct()`, `stockOf()` | Đạt | Hùng | yes | [#23](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/23) |
 | T05 | Sort products by id | `sortProductsById()` | Hùng | Anh | yes | [#18](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/18), [#20(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/20) |
-| T06 | Compare and sort matches | `comesBefore()`, `sortMatches()` | Hùng | Anh | yes | # |
+| T06 | Compare and sort matches | `comesBefore()`, `sortMatches()` | Hùng | Anh | yes | [#26](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/26) |
 | T07 | Similarity score and reasons | `similarity()` **(hàm lõi)** | Đạt | Khôi | yes | [#13](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/13) |
 | T08 | Stock adjustment and other stores | `availabilityAdjustment()`, `availableElsewhere()` | Anh | Đạt | yes | [#24](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/24) |
 | T09 | Filter, score, rank | `rankMatches()` | Khôi | Đạt | yes | [#28](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/28) |
