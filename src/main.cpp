@@ -381,6 +381,70 @@ void sortProductsById(std::vector<Product>& products){
         }
     }
 }
+//T11: print TopK
+void printOtherStores(const vector<StockItem> &inventory,
+                     const string &store, const string &productId)
+{
+   vector<string> others = availableElsewhere(inventory, store, productId);
+   cout << "   in stock at: ";
+   if (others.empty())
+   {
+       cout << "no other store";
+   }
+   else
+   {
+       for (size_t j = 0; j < others.size(); ++j)
+       {
+           if (j > 0)
+               cout << ", ";
+           cout << others[j];
+       }
+   }
+   cout << endl;
+}
+
+void printDropNote(const vector<Match> &ranked)
+{
+    if (ranked.empty())
+        return;
+    int best = 0;
+   for (int i = 1; i < static_cast<int>(ranked.size()); ++i)
+       if (ranked[i].sim > ranked[best].sim)
+           best = i;
+   if (ranked[best].stock <= 0 && best > 0)
+       cout << "Note: " << ranked[best].product.id << " is the most similar ("
+            << ranked[best].sim << "/10) but drops to rank " << (best + 1)
+            << " because it is out of stock." << endl;
+}
+
+void printTopK(const vector<Match> &ranked, int k, const string &store,
+              const vector<StockItem> &inventory)
+{
+   int shown = static_cast<int>(ranked.size()) < k ? static_cast<int>(ranked.size()) : k;
+   if (shown <= 0)
+   {
+       cout << "No similar products found." << endl;
+       return;
+   }
+   cout << "TOP " << shown << " SIMILAR PRODUCTS" << endl;
+   for (int i = 0; i < shown; ++i)
+   {
+       const Match &m = ranked[i];
+       cout << (i + 1) << ". " << m.product.id << " " << m.product.name << " "
+            << m.finalScore << " pts ";
+       if (m.stock <= 0)
+           cout << "OUT OF STOCK - pre-order";
+       else if (m.stock <= 2)
+           cout << "only " << m.stock << " left";
+       else
+           cout << m.stock << " in stock";
+       cout << endl;
+       cout << "   reasons: " << m.reasons << endl;
+       if (m.stock <= 0)
+           printOtherStores(inventory, store, m.product.id);
+   }
+   printDropNote(ranked);
+}
 
  // T06: Compare matches
 bool comesBefore(const Match& a, const Match& b)
