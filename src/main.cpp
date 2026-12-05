@@ -276,6 +276,97 @@ bool loadInventory(const string &path, vector<StockItem> &inventory)
     file.close();
     return true;
 }
+
+// ==================== T04: Search functions ====================
+int findProduct(const vector<Product> &products, const string &id, int left, int right)
+{
+    if (left > right)
+    {
+        return -1;
+    }
+
+    int middle = left + (right - left) / 2;
+
+    if (products[middle].id == id)
+    {
+        return middle;
+    }
+
+    if (id < products[middle].id)
+    {
+        return findProduct(products, id, left, middle - 1);
+    }
+
+    return findProduct(products, id, middle + 1, right);
+}
+
+int stockOf(const vector<StockItem> &inventory, const string &store, const string &productId)
+{
+    for (size_t i = 0; i < inventory.size(); ++i)
+    {
+        if (inventory[i].store == store && inventory[i].productId == productId)
+        {
+            return static_cast<int>(i);
+        }
+    }
+
+    return -1;
+}
+
+//T05: sortProductsById
+void sortProductsById(std::vector<Product>& products){
+    int n = static_cast<int>(products.size());
+    for (int pass = 0; pass < n - 1; ++pass) {
+        for (int i = 0; i < n - 1 - pass; ++i) {
+            if(products[i].id > products[i+1].id){
+                Product temp = products[i];
+                products[i] = products[i+1];
+                products[i+1] = temp;
+            }
+        }
+    }
+}
+
+// T06: Compare matches
+bool comesBefore(const Match& a, const Match& b)
+{
+    if (a.finalScore != b.finalScore)
+    {
+        return a.finalScore > b.finalScore;
+    }
+
+    if (a.sim != b.sim)
+    {
+        return a.sim > b.sim;
+    }
+
+    if (a.product.ratingTenths != b.product.ratingTenths)
+    {
+        return a.product.ratingTenths > b.product.ratingTenths;
+    }
+
+    return a.productId < b.productId;
+}
+
+// T06: Sort matches
+void sortMatches(vector<Match>& matches)
+{
+    int n = static_cast<int>(matches.size());
+
+    for (int pass = 0; pass < n - 1; ++pass)
+    {
+        for (int i = 0; i < n - 1 - pass; ++i)
+        {
+            if (comesBefore(matches[i + 1], matches[i]))
+            {
+                Match temp = matches[i];
+                matches[i] = matches[i + 1];
+                matches[i + 1] = temp;
+            }
+        }
+    }
+}
+
 // ==================== T07: Similarity score and reasons ====================
 int similarity(const Product &q, const Product &c, string &reasons)
 {
@@ -332,158 +423,6 @@ vector<string> availableElsewhere(const vector<StockItem>& inventory,
         }
     }
     return stores;
-}
-// ==================== T04: Search functions ====================
-int findProduct(const vector<Product> &products, const string &id, int left, int right)
-{
-    if (left > right)
-    {
-        return -1;
-    }
-
-    int middle = left + (right - left) / 2;
-
-    if (products[middle].id == id)
-    {
-        return middle;
-    }
-
-    if (id < products[middle].id)
-    {
-        return findProduct(products, id, left, middle - 1);
-    }
-
-    return findProduct(products, id, middle + 1, right);
-}
-
-int stockOf(const vector<StockItem> &inventory, const string &store, const string &productId)
-{
-    for (size_t i = 0; i < inventory.size(); ++i)
-    {
-        if (inventory[i].store == store && inventory[i].productId == productId)
-        {
-            return static_cast<int>(i);
-        }
-    }
-
-    return -1;
-}
-//T05: sortProductsById
-void sortProductsById(std::vector<Product>& products){
-    int n = static_cast<int>(products.size());
-    for (int pass = 0; pass < n - 1; ++pass) {
-        for (int i = 0; i < n - 1 - pass; ++i) {
-            if(products[i].id > products[i+1].id){
-                Product temp = products[i];
-                products[i] = products[i+1];
-                products[i+1] = temp;
-            }
-        }
-    }
-}
-//T11: print TopK
-void printOtherStores(const vector<StockItem> &inventory,
-                     const string &store, const string &productId)
-{
-   vector<string> others = availableElsewhere(inventory, store, productId);
-   cout << "   in stock at: ";
-   if (others.empty())
-   {
-       cout << "no other store";
-   }
-   else
-   {
-       for (size_t j = 0; j < others.size(); ++j)
-       {
-           if (j > 0)
-               cout << ", ";
-           cout << others[j];
-       }
-   }
-   cout << endl;
-}
-
-void printDropNote(const vector<Match> &ranked)
-{
-    if (ranked.empty())
-        return;
-    int best = 0;
-   for (int i = 1; i < static_cast<int>(ranked.size()); ++i)
-       if (ranked[i].sim > ranked[best].sim)
-           best = i;
-   if (ranked[best].stock <= 0 && best > 0)
-       cout << "Note: " << ranked[best].product.id << " is the most similar ("
-            << ranked[best].sim << "/10) but drops to rank " << (best + 1)
-            << " because it is out of stock." << endl;
-}
-
-void printTopK(const vector<Match> &ranked, int k, const string &store,
-              const vector<StockItem> &inventory)
-{
-   int shown = static_cast<int>(ranked.size()) < k ? static_cast<int>(ranked.size()) : k;
-   if (shown <= 0)
-   {
-       cout << "No similar products found." << endl;
-       return;
-   }
-   cout << "TOP " << shown << " SIMILAR PRODUCTS" << endl;
-   for (int i = 0; i < shown; ++i)
-   {
-       const Match &m = ranked[i];
-       cout << (i + 1) << ". " << m.product.id << " " << m.product.name << " "
-            << m.finalScore << " pts ";
-       if (m.stock <= 0)
-           cout << "OUT OF STOCK - pre-order";
-       else if (m.stock <= 2)
-           cout << "only " << m.stock << " left";
-       else
-           cout << m.stock << " in stock";
-       cout << endl;
-       cout << "   reasons: " << m.reasons << endl;
-       if (m.stock <= 0)
-           printOtherStores(inventory, store, m.product.id);
-   }
-   printDropNote(ranked);
-}
-
- // T06: Compare matches
-bool comesBefore(const Match& a, const Match& b)
-{
-    if (a.finalScore != b.finalScore)
-    {
-        return a.finalScore > b.finalScore;
-    }
-
-    if (a.sim != b.sim)
-    {
-        return a.sim > b.sim;
-    }
-
-    if (a.product.ratingTenths != b.product.ratingTenths)
-    {
-        return a.product.ratingTenths > b.product.ratingTenths;
-    }
-
-    return a.productId < b.productId;
-}
-
-// T06: Sort matches
-void sortMatches(vector<Match>& matches)
-{
-    int n = static_cast<int>(matches.size());
-
-    for (int pass = 0; pass < n - 1; ++pass)
-    {
-        for (int i = 0; i < n - 1 - pass; ++i)
-        {
-            if (comesBefore(matches[i + 1], matches[i]))
-            {
-                Match temp = matches[i];
-                matches[i] = matches[i + 1];
-                matches[i + 1] = temp;
-            }
-        }
-    }
 }
 
 // T09: Rank matches
@@ -609,6 +548,71 @@ void printReport(
     {
         cout << "Excluded: " << excluded << endl;
     }
+}
+
+//T11: print TopK
+void printOtherStores(const vector<StockItem> &inventory,
+                     const string &store, const string &productId)
+{
+   vector<string> others = availableElsewhere(inventory, store, productId);
+   cout << "   in stock at: ";
+   if (others.empty())
+   {
+       cout << "no other store";
+   }
+   else
+   {
+       for (size_t j = 0; j < others.size(); ++j)
+       {
+           if (j > 0)
+               cout << ", ";
+           cout << others[j];
+       }
+   }
+   cout << endl;
+}
+
+void printDropNote(const vector<Match> &ranked)
+{
+    if (ranked.empty())
+        return;
+    int best = 0;
+   for (int i = 1; i < static_cast<int>(ranked.size()); ++i)
+       if (ranked[i].sim > ranked[best].sim)
+           best = i;
+   if (ranked[best].stock <= 0 && best > 0)
+       cout << "Note: " << ranked[best].product.id << " is the most similar ("
+            << ranked[best].sim << "/10) but drops to rank " << (best + 1)
+            << " because it is out of stock." << endl;
+}
+
+void printTopK(const vector<Match> &ranked, int k, const string &store,
+              const vector<StockItem> &inventory)
+{
+   int shown = static_cast<int>(ranked.size()) < k ? static_cast<int>(ranked.size()) : k;
+   if (shown <= 0)
+   {
+       cout << "No similar products found." << endl;
+       return;
+   }
+   cout << "TOP " << shown << " SIMILAR PRODUCTS" << endl;
+   for (int i = 0; i < shown; ++i)
+   {
+       const Match &m = ranked[i];
+       cout << (i + 1) << ". " << m.product.id << " " << m.product.name << " "
+            << m.finalScore << " pts ";
+       if (m.stock <= 0)
+           cout << "OUT OF STOCK - pre-order";
+       else if (m.stock <= 2)
+           cout << "only " << m.stock << " left";
+       else
+           cout << m.stock << " in stock";
+       cout << endl;
+       cout << "   reasons: " << m.reasons << endl;
+       if (m.stock <= 0)
+           printOtherStores(inventory, store, m.product.id);
+   }
+   printDropNote(ranked);
 }
 
 // T12: printBestSubstitutes
@@ -838,3 +842,4 @@ int main(int argc, char *argv[])
 
     return 0;
 }
+
