@@ -393,6 +393,19 @@ string formatPrice(long long price)
     return s;
 }
 
+// T10: Format price with thousands separators
+string formatPrice(long long price)
+{
+    string s = to_string(price);
+
+    for (int i = static_cast<int>(s.size()) - 3; i > 0; i -= 3)
+    {
+        s.insert(i, ",");
+    }
+
+    return s;
+}
+
 // T10: Print search report
 void printReport(
     const Product& query,
@@ -402,45 +415,56 @@ void printReport(
     int excluded
 )
 {
-    cout << "\n------ SEARCH REPORT ------\n";
+    // Print query information in one line
+    cout << "QUERY: " << query.id << " "
+         << query.name << " ("
+         << query.category << ", "
+         << query.brand << ", "
+         << formatPrice(query.price) << ", "
+         << fixed << setprecision(1)
+         << query.ratingTenths / 10.0
+         << ") @" << store << endl;
 
-    // Print query information
-    cout << "QUERY: " << query.name << endl;
-    cout << "Product ID: " << query.id << endl;
-    cout << "Category: " << query.category << endl;
-    cout << "Brand: " << query.brand << endl;
-    cout << "Store: " << store << endl;
+    cout << defaultfloat;
 
-    cout << "\n------ MATCH RESULTS ------\n";
+    // Print table header
+    cout << "------------------------------------------------------------\n";
+    cout << left << setw(40) << "PRODUCT"
+         << right << setw(7) << "Sim"
+         << setw(8) << "Stock"
+         << setw(7) << "Adj"
+         << setw(8) << "Final" << endl;
 
+    cout << "------------------------------------------------------------\n";
+
+    // Print actual matching results
     if (matches.empty())
     {
         cout << "No matches found.\n";
     }
 
-    for (size_t i = 0; i < matches.size(); ++i)
+    for (const Match& m : matches)
     {
-        const Match& m = matches[i];
+        string productInfo = m.productId + " " + m.name;
 
-        cout << "\nRank: " << i + 1 << endl;
-        cout << "Product: " << m.name << endl;
-        cout << "Product ID: " << m.productId << endl;
-        cout << "Price: " << formatPrice(m.product.price) << endl;
-        cout << "Similarity: " << m.sim << endl;
-        cout << "Stock: " << m.stock << endl;
-        cout << "Adjustment: " << m.adj << endl;
-        cout << "Final Score: " << m.finalScore << endl;
-        cout << "Reasons: " << m.reasons << endl;
+        cout << left << setw(40) << productInfo
+             << right << setw(7) << m.sim
+             << setw(8) << m.stock
+             << setw(7) << showpos << m.adj << noshowpos
+             << setw(8) << m.finalScore;
 
         if (m.stock <= 0)
         {
-            cout << "<< OUT OF STOCK\n";
+            cout << "  << OUT OF STOCK";
         }
+
+        cout << endl;
     }
+
+    cout << "------------------------------------------------------------\n";
 
     if (hasMaxPrice)
     {
-        cout << "\nExcluded: " << excluded << endl;
+        cout << "Excluded: " << excluded << endl;
     }
-    cout << "=========\n";
 }
