@@ -5,6 +5,7 @@
 #include <sstream>
 #include <cmath>
 #include <fstream>
+#include <iomanip> 
 
 using namespace std;
 
@@ -33,10 +34,10 @@ struct Match
     Product product;
     string productId;
     string name;
-    double sim;
-    double stock;
-    double adj;
-    double finalScore;
+    int sim;
+    int stock;
+    int adj;
+    int finalScore;
     string reasons;
 };
 
@@ -441,4 +442,210 @@ void printTopK(const vector<Match> &ranked, int k, const string &store,
            printOtherStores(inventory, store, m.productId);
    }
    printDropNote(ranked);
+}
+
+ // T06: Compare matches
+bool comesBefore(const Match& a, const Match& b)
+{
+    if (a.finalScore != b.finalScore)
+    {
+        return a.finalScore > b.finalScore;
+    }
+
+    if (a.sim != b.sim)
+    {
+        return a.sim > b.sim;
+    }
+
+    if (a.product.ratingTenths != b.product.ratingTenths)
+    {
+        return a.product.ratingTenths > b.product.ratingTenths;
+    }
+
+    return a.productId < b.productId;
+}
+
+// T06: Sort matches
+void sortMatches(vector<Match>& matches)
+{
+    int n = static_cast<int>(matches.size());
+
+    for (int pass = 0; pass < n - 1; ++pass)
+    {
+        for (int i = 0; i < n - 1 - pass; ++i)
+        {
+            if (comesBefore(matches[i + 1], matches[i]))
+            {
+                Match temp = matches[i];
+                matches[i] = matches[i + 1];
+                matches[i + 1] = temp;
+            }
+        }
+    }
+}
+
+// T09: Rank matches
+vector<Match> rankMatches(
+    const Product& query,
+    const vector<Product>& products,
+    const vector<StockItem>& inventory,
+    const string& store,
+    bool hasMaxPrice,
+    long long maxPrice,
+    const string& brand,
+    int& excluded
+)
+{
+    vector<Match> matches;
+    excluded = 0;
+
+    for (size_t i = 0; i < products.size(); ++i)
+    {
+        const Product& p = products[i];
+
+        if (p.id == query.id)
+            continue;
+
+        if (hasMaxPrice && p.price > maxPrice)
+        {
+            ++excluded;
+            continue;
+        }
+
+        if (!brand.empty() && p.brand != brand)
+            continue;
+
+        Match m;
+        m.product = p;
+        m.productId = p.id;
+        m.name = p.name;
+        m.sim = similarity(query, p, m.reasons);
+
+        int stockIndex = stockOf(inventory, store, p.id);
+
+        m.stock = (stockIndex == -1)
+            ? 0
+            : inventory[stockIndex].quantity;
+        m.adj = availabilityAdjustment(
+            static_cast<int>(m.stock)
+        );
+        m.finalScore = m.sim + m.adj;
+        matches.push_back(m);
+    }
+
+    sortMatches(matches);
+    return matches;
+}
+
+// T10: Format price with thousands separators
+string formatPrice(long long price)
+{
+    string s = to_string(price);
+
+    for (int i = static_cast<int>(s.size()) - 3; i > 0; i -= 3)
+    {
+        s.insert(i, ",");
+    }
+
+    return s;
+}
+
+// T10: Print search report
+void printReport(
+    const Product& query,
+    const vector<Match>& matches,
+    const string& store,
+    bool hasMaxPrice,
+    int excluded
+)
+{
+    // Print query information in one line
+    cout << "QUERY: " << query.id << " "
+         << query.name << " ("
+         << query.category << ", "
+         << query.brand << ", "
+         << formatPrice(query.price) << ", "
+         << fixed << setprecision(1)
+         << query.ratingTenths / 10.0
+         << ") @" << store << endl;
+    cout << defaultfloat << setprecision(6);
+
+    // Print table header
+    cout << "------------------------------------------------------------\n";
+    cout << left << setw(40) << "PRODUCT"
+         << right << setw(7) << "Sim"
+         << setw(8) << "Stock"
+         << setw(7) << "Adj"
+         << setw(8) << "Final" << endl;
+
+    cout << "------------------------------------------------------------\n";
+
+    // Print actual matching results
+    if (matches.empty())
+    {
+        cout << "No matches found.\n";
+    }
+
+    for (const Match& m : matches)
+    {
+        string productInfo = m.productId + " " + m.name;
+
+        cout << left << setw(40) << productInfo
+             << right << setw(7) << m.sim
+             << setw(8) << m.stock
+             << setw(7) << showpos << m.adj << noshowpos
+             << setw(8) << m.finalScore;
+
+        if (m.stock <= 0)
+        {
+            cout << "  << OUT OF STOCK";
+        }
+        cout << endl;
+    }
+    cout << "------------------------------------------------------------\n";
+    if (hasMaxPrice)
+    {
+        cout << "Excluded: " << excluded << endl;
+    }
+}
+
+// T12: printBestSubstitutes
+bool hasStore(const vector<string> &stores, const string &id)
+{
+    for (size_t i = 0; i < stores.size(); ++i)
+        if (stores[i] == id)
+            return true;
+    return false;
+}
+
+void printBestSubstitutes(const Product &query, const vector<Product> &products,
+                          const vector<StockItem> &inventory, const string &currentStore,
+                          bool hasMaxPrice, long long maxPrice, const string &brand)
+{
+    vector<string> stores;
+    for (size_t i = 0; i < inventory.size(); ++i)
+        if (!hasStore(stores, inventory[i].store))
+            stores.push_back(inventory[i].store);
+
+    cout << "BEST SUBSTITUTE BY STORE" << endl;
+    for (size_t s = 0; s < stores.size(); ++s)
+    {
+        int excluded = 0;
+        vector<Match> ranked = rankMatches(query, products, inventory, stores[s],
+                                           hasMaxPrice, maxPrice, brand, excluded);
+        cout << stores[s];
+        if (ranked.empty())
+        {
+            cout << " no similar product";
+        }
+        else
+        {
+            const Match &top = ranked[0];
+            cout << " " << top.productId << " " << top.product.name << " "
+                 << top.finalScore << " pts stock " << top.stock;
+        }
+        if (stores[s] == currentStore)
+            cout << " <- current store";
+        cout << endl;
+    }
 }
