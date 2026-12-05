@@ -34,10 +34,10 @@ struct Match
     Product product;
     string productId;
     string name;
-    double sim;
-    double stock;
-    double adj;
-    double finalScore;
+    int sim;
+    int stock;
+    int adj;
+    int finalScore;
     string reasons;
 };
 
@@ -506,7 +506,7 @@ void printReport(
          << fixed << setprecision(1)
          << query.ratingTenths / 10.0
          << ") @" << store << endl;
-    cout << defaultfloat;
+    cout << defaultfloat << setprecision(6);
 
     // Print table header
     cout << "------------------------------------------------------------\n";
@@ -573,7 +573,7 @@ int main(int argc, char *argv[])
         inventoryPath = resolveDataPath("data/inventory.csv");
 
     string queryId = "P001";
-    string store = "HCM";
+    string store = "S001";
     bool hasMaxPrice = false;
     long long maxPrice = 0;
     string brand = "";
