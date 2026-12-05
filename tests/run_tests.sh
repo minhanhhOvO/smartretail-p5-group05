@@ -48,8 +48,10 @@ check TC06a './bin/p5 data/full P001 S001 15 2>/dev/null | grep -A3 "^15\. P003"
 check TC06b 'rm -rf data/test_nostock; cp -r data/full data/test_nostock && grep -v "^S001,P005," data/full/inventory.csv > data/test_nostock/inventory.csv && ./bin/p5 data/test_nostock P001 2>/dev/null | grep "^P005"; rm -rf data/test_nostock'
 # TC07a: gia dung bang muc toi da (P018, P039 = 3,500,000) van duoc giu + so luong bi loai
 check TC07a './bin/p5 data/full P001 S001 3 3500000 2>/dev/null | grep -E "^(P018|P039) |^Excluded"'
-# TC07b: tham so sai (max_price = abc, K = -2) -> chung 1 file
-check TC07b '{ ./bin/p5 data/full P001 S001 3 abc; ./bin/p5 data/full P001 S001 -2; } 2>&1'
+# TC07b: max_price khong phai so (abc)
+check TC07b './bin/p5 data/full P001 S001 3 abc 2>&1'
+# TC07c: K = -2 (bi coi la option khong hop le) -> loi + Usage
+check TC07c './bin/p5 data/full P001 S001 -2 2>&1'
 
 if [ "$UPDATE" = 0 ]; then
     echo "pass=$pass fail=$fail"
