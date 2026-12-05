@@ -381,30 +381,93 @@ void sortProductsById(std::vector<Product>& products){
     }
 }
 
-// T06: comesBefore
-bool comesBefore(const Match& a, const Match& b) {
-    if (a.finalScore != b.finalScore) {
+// T06: Compare matches
+bool comesBefore(const Match& a, const Match& b)
+{
+    if (a.finalScore != b.finalScore)
+    {
         return a.finalScore > b.finalScore;
     }
-    if (a.sim != b.sim) {
+    if (a.sim != b.sim)
+    {
         return a.sim > b.sim;
     }
-    if (a.product.ratingTenths != b.product.ratingTenths) {
+    if (a.product.ratingTenths != b.product.ratingTenths)
+    {
         return a.product.ratingTenths > b.product.ratingTenths;
     }
     return a.product.id < b.product.id;
 }
 
-// T06: sortMatches
-void sortMatches(vector<Match>& matches) {
+// T06: Sort matches
+void sortMatches(vector<Match>& matches)
+{
     int n = static_cast<int>(matches.size());
-    for (int pass = 0; pass < n - 1; ++pass) {
-        for (int i = 0; i < n - 1 - pass; ++i) {
-            if (comesBefore(matches[i + 1], matches[i])) { 
+
+    for (int pass = 0; pass < n - 1; ++pass)
+    {
+        for (int i = 0; i < n - 1 - pass; ++i)
+        {
+            if (comesBefore(matches[i + 1], matches[i]))
+            {
                 Match temp = matches[i];
                 matches[i] = matches[i + 1];
                 matches[i + 1] = temp;
             }
         }
     }
+}
+
+// T09: Rank matches
+vector<Match> rankMatches(
+    const Product& query,
+    const vector<Product>& products,
+    const vector<StockItem>& inventory,
+    const string& store,
+    bool hasMaxPrice,
+    long long maxPrice,
+    const string& brand,
+    int& excluded
+)
+{
+    vector<Match> matches;
+    excluded = 0;
+
+    for (size_t i = 0; i < products.size(); ++i)
+    {
+        const Product& p = products[i];
+
+        if (p.id == query.id)
+            continue;
+
+        if (hasMaxPrice && p.price > maxPrice)
+        {
+            ++excluded;
+            continue;
+        }
+
+        if (!brand.empty() && p.brand != brand)
+            continue;
+
+        Match m;
+        m.product = p;
+        m.productId = p.id;
+        m.name = p.name;
+        m.sim = similarity(query, p, m.reasons);
+
+        int stockIndex = stockOf(inventory, store, p.id);
+
+        m.stock = (stockIndex == -1)
+            ? 0
+            : inventory[stockIndex].quantity;
+        m.adj = availabilityAdjustment(
+            static_cast<int>(m.stock)
+        );
+
+        m.finalScore = m.sim + m.adj;
+        matches.push_back(m);
+    }
+
+    sortMatches(matches);
+    return matches;
 }
