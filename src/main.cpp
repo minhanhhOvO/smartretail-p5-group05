@@ -5,6 +5,7 @@
 #include <sstream>
 #include <cmath>
 #include <fstream>
+#include <iomanip> 
 
 using namespace std;
 
@@ -33,10 +34,10 @@ struct Match
     Product product;
     string productId;
     string name;
-    double sim;
-    double stock;
-    double adj;
-    double finalScore;
+    int sim;
+    int stock;
+    int adj;
+    int finalScore;
     string reasons;
 };
 
@@ -381,22 +382,25 @@ void sortProductsById(std::vector<Product>& products){
     }
 }
 
-// T06: Compare matches
+ // T06: Compare matches
 bool comesBefore(const Match& a, const Match& b)
 {
     if (a.finalScore != b.finalScore)
     {
         return a.finalScore > b.finalScore;
     }
+
     if (a.sim != b.sim)
     {
         return a.sim > b.sim;
     }
+
     if (a.product.ratingTenths != b.product.ratingTenths)
     {
         return a.product.ratingTenths > b.product.ratingTenths;
     }
-    return a.product.id < b.product.id;
+
+    return a.productId < b.productId;
 }
 
 // T06: Sort matches
@@ -463,7 +467,6 @@ vector<Match> rankMatches(
         m.adj = availabilityAdjustment(
             static_cast<int>(m.stock)
         );
-
         m.finalScore = m.sim + m.adj;
         matches.push_back(m);
     }
@@ -471,6 +474,79 @@ vector<Match> rankMatches(
     sortMatches(matches);
     return matches;
 }
+
+// T10: Format price with thousands separators
+string formatPrice(long long price)
+{
+    string s = to_string(price);
+
+    for (int i = static_cast<int>(s.size()) - 3; i > 0; i -= 3)
+    {
+        s.insert(i, ",");
+    }
+
+    return s;
+}
+
+// T10: Print search report
+void printReport(
+    const Product& query,
+    const vector<Match>& matches,
+    const string& store,
+    bool hasMaxPrice,
+    int excluded
+)
+{
+    // Print query information in one line
+    cout << "QUERY: " << query.id << " "
+         << query.name << " ("
+         << query.category << ", "
+         << query.brand << ", "
+         << formatPrice(query.price) << ", "
+         << fixed << setprecision(1)
+         << query.ratingTenths / 10.0
+         << ") @" << store << endl;
+    cout << defaultfloat << setprecision(6);
+
+    // Print table header
+    cout << "------------------------------------------------------------\n";
+    cout << left << setw(40) << "PRODUCT"
+         << right << setw(7) << "Sim"
+         << setw(8) << "Stock"
+         << setw(7) << "Adj"
+         << setw(8) << "Final" << endl;
+
+    cout << "------------------------------------------------------------\n";
+
+    // Print actual matching results
+    if (matches.empty())
+    {
+        cout << "No matches found.\n";
+    }
+
+    for (const Match& m : matches)
+    {
+        string productInfo = m.productId + " " + m.name;
+
+        cout << left << setw(40) << productInfo
+             << right << setw(7) << m.sim
+             << setw(8) << m.stock
+             << setw(7) << showpos << m.adj << noshowpos
+             << setw(8) << m.finalScore;
+
+        if (m.stock <= 0)
+        {
+            cout << "  << OUT OF STOCK";
+        }
+        cout << endl;
+    }
+    cout << "------------------------------------------------------------\n";
+    if (hasMaxPrice)
+    {
+        cout << "Excluded: " << excluded << endl;
+    }
+}
+
 // T12: printBestSubstitutes
 bool hasStore(const vector<string> &stores, const string &id)
 {
