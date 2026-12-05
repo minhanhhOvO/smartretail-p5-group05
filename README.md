@@ -79,7 +79,6 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | Claude | Checking code and pseudocode? Ask: Inline helper functions into `loadInventory()` or keep them separate?, provide a temporary main() to test the input| T03: read Inventory.csv and check error |
 | Claude | Ask for a general template to work with | T19: Architecture |
 | Claude | Check error in code, pseudocode and flowchart, Provided a temporary main() to test the input| T08: Stock adjustment and other stores |
-|Claude | Check for error | T05: Sort products by id |
 | ChatGPT| Double Checking| T09: Checking pseudo code and error in C++ code|
 ### References
 
