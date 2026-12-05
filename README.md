@@ -56,7 +56,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T09 | Filter, score, rank | `rankMatches()` | Khôi | Đạt | yes | [#28](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/28) |
 | T10 | Print full table | `printReport()` | Khôi | Anh | yes | # |
 | T11 | Print Top-K | `printTopK()` | Anh | Khôi | yes | # |
-| T12 | Best substitute by store | `printBestSubstitutes()` | Anh | Hùng | yes | # |
+| T12 | Best substitute by store | `printBestSubstitutes()`, `hasStore()` | Anh | Hùng | yes | [#32](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/32) |
 | T13 | Command-line arguments and main flow | `main()` | Đạt | Khôi | yes | # |
 | T14 | (Optional) Export Top-K to CSV | `--export` | Hùng | Anh | yes | # |
 | T15 | Repo skeleton | `.gitignore`, `.github/pull_request_template.md`, `data/` | Hùng | Anh | not needed | #2 |
@@ -87,6 +87,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | ChatGPT | Previewing and checking errors | T10: Check C++ code and flowchart |
 | Claude | Check error in code, pseudocode and flowchart, Provided a temporary main() to test the input| T08: Stock adjustment and other stores |
 | ChatGPT| Double Checking| T09: Checking pseudo code and error in C++ code|
+| Claude | Check error in code, pseudocode and flowchart, Provided a temporary main() to test the input| T12: printBestSubstitute |
 ### References
 
 - Project assignment: P5 - Similar Product Finder (MiiN-SmartRetail), Fundamentals of Programming (C++).
