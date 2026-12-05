@@ -381,13 +381,25 @@ void sortProductsById(std::vector<Product>& products){
     }
 }
 
-// T09: Compare matches
+// T06: Compare matches
 bool comesBefore(const Match& a, const Match& b)
 {
-    return a.finalScore > b.finalScore;
+    if (a.finalScore != b.finalScore)
+    {
+        return a.finalScore > b.finalScore;
+    }
+    if (a.sim != b.sim)
+    {
+        return a.sim > b.sim;
+    }
+    if (a.product.ratingTenths != b.product.ratingTenths)
+    {
+        return a.product.ratingTenths > b.product.ratingTenths;
+    }
+    return a.product.id < b.product.id;
 }
 
-// T09: Sort matches
+// T06: Sort matches
 void sortMatches(vector<Match>& matches)
 {
     int n = static_cast<int>(matches.size());
