@@ -1,0 +1,6 @@
+products.csv: Line 42: contains invalid price
+products.csv: Line 43: is missing columns
+products.csv: Line 44: Product already existed
+products.csv: Line 45: contains invalid rating
+inventory.csv: Line 123: stock must be a non-negative integer -> skipped
+inventory.csv: Line 124: duplicate (store_id, product_id) -> skipped

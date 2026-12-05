@@ -1,0 +1,3 @@
+Error: Invalid max_price value: abc
+Error: Unknown option: -2
+Usage: p5 <data_folder> <product_id> [store_id] [K] [max_price] [--brand <brand>] [--export <file.csv>]
