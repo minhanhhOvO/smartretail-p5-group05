@@ -471,3 +471,43 @@ vector<Match> rankMatches(
     sortMatches(matches);
     return matches;
 }
+// T12: printBestSubstitutes
+bool hasStore(const vector<string> &stores, const string &id)
+{
+    for (size_t i = 0; i < stores.size(); ++i)
+        if (stores[i] == id)
+            return true;
+    return false;
+}
+
+void printBestSubstitutes(const Product &query, const vector<Product> &products,
+                          const vector<StockItem> &inventory, const string &currentStore,
+                          bool hasMaxPrice, long long maxPrice, const string &brand)
+{
+    vector<string> stores;
+    for (size_t i = 0; i < inventory.size(); ++i)
+        if (!hasStore(stores, inventory[i].store))
+            stores.push_back(inventory[i].store);
+
+    cout << "BEST SUBSTITUTE BY STORE" << endl;
+    for (size_t s = 0; s < stores.size(); ++s)
+    {
+        int excluded = 0;
+        vector<Match> ranked = rankMatches(query, products, inventory, stores[s],
+                                           hasMaxPrice, maxPrice, brand, excluded);
+        cout << stores[s];
+        if (ranked.empty())
+        {
+            cout << " no similar product";
+        }
+        else
+        {
+            const Match &top = ranked[0];
+            cout << " " << top.productId << " " << top.product.name << " "
+                 << top.finalScore << " pts stock " << top.stock;
+        }
+        if (stores[s] == currentStore)
+            cout << " <- current store";
+        cout << endl;
+    }
+}
