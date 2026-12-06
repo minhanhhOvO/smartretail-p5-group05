@@ -16,8 +16,8 @@ check TC04a bash -c './bin/p5 data/full P001 > /dev/null'
 check TC04b bin/p5 data/edge/dirty P001
 check TC05 bin/p5 data/edge/empty P001
 check TC06a bash -c './bin/p5 data/full P001 S001 15 2>/dev/null | grep -A3 "^15\. P003"'
-check TC06b bash -c 'rm -rf data/test_nostock; cp -r data/full data/test_nostock && grep -v "^S001,P005," data/full/inventory.csv > data/test_nostock/inventory.csv && ./bin/p5 data/test_nostock P001 2>/dev/null | grep "^P005"; rm -rf data/test_nostock'
+check TC06b bash -c 'rm -rf data/test_nostock; cp -r data/full data/test_nostock && sed "/^S001,P005,12$/d" data/full/inventory.csv > data/test_nostock/inventory.csv && ./bin/p5 data/test_nostock P001 2>/dev/null | grep "^P005"; rm -rf data/test_nostock'
 check TC07a bash -c './bin/p5 data/full P001 S001 3 3500000 2>/dev/null | grep -E "^(P018|P039) |^Excluded"'
-check TC07b bin/p5 data/full P001 S001 3 abc
-check TC07c bin/p5 data/full P001 S001 -2
-echo "pass=$pass fail=$fail"
+check TC07b bash -c './bin/p5 data/full P001 S001 3 abc 2>&1'
+check TC07c bash -c './bin/p5 data/full P001 S001 -2 2>&1'
+echo "pass=$pass fail=$fail"    
