@@ -1,2 +1,1 @@
-Error: Unknown option: -2
-Usage: p5 <data_folder> <product_id> [store_id] [K] [max_price] [--brand <brand>] [--export <file.csv>]
+Error: Invalid K value: -2

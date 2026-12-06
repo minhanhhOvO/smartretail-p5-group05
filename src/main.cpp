@@ -751,7 +751,7 @@ bool parseArguments(int argc, char *argv[], Options &options)
                 return false;
             }
         }
-        else if (!arg.empty() && arg[0] == '-')
+        else if (!arg.empty() && arg[0] == '-' && !(arg.size() > 1 && arg[1] >= '0' && arg[1] <= '9'))
         {
             cerr << "Error: Unknown option: " << arg << '\n';
             printUsage();
