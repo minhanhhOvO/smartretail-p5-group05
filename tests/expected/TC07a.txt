@@ -1,0 +1,3 @@
+P039 Asics Novablast 5                        7      23     +1       8
+P018 Adidas Terrex Agravic                    2      34     +1       3
+Excluded: 14

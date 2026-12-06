@@ -1,0 +1,13 @@
+products.csv: Line 3: contains invalid price
+products.csv: Line 4: contains invalid price
+inventory.csv: Line 2: stock must be a non-negative integer -> skipped
+inventory.csv: Line 3: stock must be a non-negative integer -> skipped
+QUERY: P001 Nike Pegasus 41 (Running Shoes, Nike, 3,590,000, 4.7) @S001
+------------------------------------------------------------
+PRODUCT                                     Sim   Stock    Adj   Final
+------------------------------------------------------------
+No matches found.
+------------------------------------------------------------
+No similar products found.
+BEST SUBSTITUTE BY STORE
+S001 no similar product <- current store

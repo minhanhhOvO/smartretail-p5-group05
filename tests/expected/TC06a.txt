@@ -1,0 +1,4 @@
+15. P003 Nike Vomero 18 5 pts OUT OF STOCK - pre-order
+   reasons: category +4, brand +3, close price +2, close rating +1
+   in stock at: S002, S003
+Note: P003 is the most similar (10/10) but drops to rank 15 because it is out of stock.
