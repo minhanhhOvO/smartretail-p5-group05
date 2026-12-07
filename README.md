@@ -134,7 +134,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T20 | Slides | `docs/slides.pdf` | Đạt | Anh | not needed | # |
 | T21 | Setup GitHub repo | GitHub Settings | Anh | - | not needed | - |
 | T22 | Final checklist and tag final | `git tag final` | Anh | - | not needed | - |
-| T23 | Complete README sections & final AI declaration | `README.md` | Anh | Đạt | not needed | [#10](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/10) | 
+| T23 | Complete README sections & final AI declaration | `README.md` | Anh | Đạt | not needed | [#10](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/10) [#40(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/40) | 
 
 ## 7. AI declaration & References
 
