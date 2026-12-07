@@ -61,7 +61,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T16 | Task assignment table | `README.md` | Anh | Hùng | not needed | [#3](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/3) [#8(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/8) |
 | T17 | Test cases table | `tests/test_cases.md` | Khôi | Đạt | not needed | [#35](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/35) |
 | T18 | Expected outputs and test script | `tests/expected/`, `tests/run_tests.sh` | Anh | Hùng | not needed | [#36](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/3) [#8(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/36) |
-| T19 | Architecture | `docs/architecture.md` | Hùng | Khôi | not needed | [#19](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/19) |
+| T19 | Architecture | `docs/architecture.md` | Hùng | Khôi | not needed | [#19](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/19), [#39](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/39) |
 | T20 | Slides | `docs/slides.pdf` | Đạt | Anh | not needed | # |
 | T21 | Setup GitHub repo | GitHub Settings | Anh | - | not needed | - |
 | T22 | Final checklist and tag final | `git tag final` | Anh | - | not needed | - |
@@ -77,7 +77,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | Claude | Check flowchart and pseudocode, write code for testing, code for dividing line into columns | T02: loadProducts|
 | Gemini | Check logic, pseudocode, flowchart, and detect errors in PRs | T07: similarity() & T02 review |
 | Claude | Checking code and pseudocode? Ask: Inline helper functions into `loadInventory()` or keep them separate?, provide a temporary main() to test the input| T03: read Inventory.csv and check error |
-| Claude | Ask for a general template to work with | T19: Architecture |
+| Claude | Ask for a general template to work with, Section 5 of the file | T19: Architecture |
 | Claude | Check for error | T05: Sort products by id |
 | Claude | Check for error, suggestion for comesBefore and code for testing | T06: comesBefore and sortMatches |
 | Claude | Check error in code, pseudocode and flowchart, Provided a temporary main() to test the input| T08: Stock adjutsment and other stores |
