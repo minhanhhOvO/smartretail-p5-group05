@@ -798,6 +798,22 @@ bool parseArguments(int argc, char *argv[], Options &options)
     return true;
 }
 
+//T14: Export TopK
+bool exportTopK(const string &path, const string &store, const vector<Match> &matches, int k){
+    ofstream output(path);
+    if(!output.is_open()){
+        cerr<<"Error: Can't write export file"<< '\n';
+        return false;
+    }
+    output<<"rank,store_id,product_id,sim,stock,final"<<'\n';
+    int shown = static_cast<int>(matches.size()) < k ? static_cast<int>(matches.size()) : k;
+    for(int i = 0; i < shown; ++i){
+        output<<(i + 1)<<','<<store<<','<<matches[i].product.id<<','<<matches[i].sim<<','<<matches[i].stock<<','<<matches[i].finalScore<<'\n';
+    }
+    output.close();
+    return true;
+}
+
 int main(int argc, char *argv[])
 {
     Options options;
@@ -839,7 +855,11 @@ int main(int argc, char *argv[])
     printTopK(matches, options.k, options.storeId, inventory);
     printBestSubstitutes(query, products, inventory, options.storeId,
                          options.hasMaxPrice, options.maxPrice, options.brand);
-
+    if(options.exportRequested){
+        if(!exportTopK(options.exportPath, options.storeId, matches, options.k)){
+            return 1;
+        }
+    }
     return 0;
 }
 
