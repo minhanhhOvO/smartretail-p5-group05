@@ -102,12 +102,12 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 - `--export` overwrites an existing file. If it cannot be opened, an error is printed (after the report) and the exit code is 1.
 - A `product_id` in `inventory.csv` that is not in `products.csv` (e.g. `S002,P999,5` in `data/full`) is not an error. It is loaded but ignored in ranking, because stock is only looked up for products in `products.csv`. A store that appears only in such lines still gets a row in `BEST SUBSTITUTE BY STORE`.
 - Fields contain no commas (quoted fields are not supported).
-- Only techniques from sessions 1–7: no classes, pointers (except `argv`), `new/delete`, inheritance, `map/set`, exceptions, templates, lambdas or `std::sort`.
 
 ## 5. What this project does NOT do
 - P5 only reads stock for ranking. It does not classify stock alerts and does not compute orders.
 - It does not modify `products.csv` or `inventory.csv`.
 - It reads only `products.csv` and `inventory.csv`, no files of other projects.
+- Only techniques from sessions 1–7: no classes, pointers (except `argv`), `new/delete`, inheritance, `map/set`, exceptions, templates, lambdas or `std::sort`.
 
 ## 6. Task assignment table
 | ID | Task | Function / file | Assignee | Reviewer | Flowchart | PR |
