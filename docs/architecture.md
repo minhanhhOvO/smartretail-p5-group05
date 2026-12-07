@@ -1,5 +1,4 @@
 # Architecture
-(This file isn't finished and will get updated as the project progresses)
 ## 1. Overall program flow
 ![Overall program flow](flowcharts/T19-Overall-program-flow.drawio.png)
 ## 2. Flowchart and pseudocode for core function
