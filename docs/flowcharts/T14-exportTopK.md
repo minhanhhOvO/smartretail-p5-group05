@@ -14,8 +14,7 @@ START: exportTopK(path, store, match, k)
     ELSE 
         SET shown = k
     END IF
-    SET i = 0
-    FOR i < shown, ++i
+    FOR i =0 TO shown -1
         WRITE i+1, store, product.id, sim, stock, finalScore
     END FOR
     CLOSE file

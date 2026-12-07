@@ -802,7 +802,7 @@ bool parseArguments(int argc, char *argv[], Options &options)
 bool exportTopK(const string &path, const string &store, const vector<Match> &matches, int k){
     ofstream output(path);
     if(!output.is_open()){
-        cerr<<"Error: Can't write export file"<< '\n';
+        cerr<<"Error: Can't write export file:"<< path <<'\n';
         return false;
     }
     output<<"rank,store_id,product_id,sim,stock,final"<<'\n';
