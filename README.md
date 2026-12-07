@@ -56,7 +56,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T11 | Print Top-K | `printTopK()`, `printDropNote()`, `printOtherStores` | Anh | Khôi | yes | [#30](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/30) |
 | T12 | Best substitute by store | `printBestSubstitutes()`, `hasStore()` | Anh | Hùng | yes | [#32](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/32) |
 | T13 | Command-line arguments and main flow | `main()` | Đạt | Khôi | yes | # |
-| T14 | (Optional) Export Top-K to CSV | `--export` | Hùng | Anh | yes | # |
+| T14 | (Optional) Export Top-K to CSV | `--export` | Hùng | Anh | yes | [#38](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/38) |
 | T15 | Repo skeleton | `.gitignore`, `.github/pull_request_template.md`, `data/` | Hùng | Anh | not needed | #2 |
 | T16 | Task assignment table | `README.md` | Anh | Hùng | not needed | [#3](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/3) [#8(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/8) |
 | T17 | Test cases table | `tests/test_cases.md` | Khôi | Đạt | not needed | [#35](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/35) |
@@ -89,7 +89,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | Claude | Check error in code, pseudocode and flowchart, Provided a temporary main() to test the input| T12: printBestSubstitute |
 | Gemini | Double-checking 7 test cases, display table formatting| T17: Test_cases |
 | Claude | Write the run_tests.sh script to test the expected outputs| T18: Expected outputs and test script |
-
+| Claude | The main and int shown part of the code | T14: Export Top K |
 ### References
 
 - Project assignment: P5 - Similar Product Finder (MiiN-SmartRetail), Fundamentals of Programming (C++).
