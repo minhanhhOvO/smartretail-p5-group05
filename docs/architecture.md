@@ -41,14 +41,17 @@ main
 | `Match` | `product, productId, name, sim, stock, adj, finalScore, reasons` | `comesBefore`, `sortMatches`, `rankMatches`, `printReport`, `printDropNote`, `printTopK`, `printBestSubstitutes`, `exportTopK`, `main` |
 | `Options` | `folder, productId, storeId, k, hasMaxPrice, maxPrice, brand, exportRequested, exportPath` | `parseArguments`, `main` |
 ## 4. Input/Output data
-**Input data:** `products.csv`, `inventory.csv`, Command line `p5 <data_folder> <product_id> [store_id] [K] [max_price] [--brand <brand>]
-[--export <file.csv>]`  
-**Output data:** `QUERY` line, full table, Top-K with reasons and stock labels (other stores with stock for out-of-stock items), rank-drop note, `BEST SUBSTITUTE BY STORE`, and the number of products excluded by max price. Optional `--export` writes the Top-K to CSV.  
-**What this project does NOT do:** 
-- P5 only reads stock for ranking. The program does not classify stock alerts and does not compute orders.
-- It does not modify `products.csv` or `inventory.csv`
-- It does not read any CSV file other than `products.csv` and `inventory.csv`
-- It does not use classes, pointers, `new/delete`, inheritance, `map/set`, exceptions, templates, lambdas or `std::sort`
+- **Input:** `products.csv`, `inventory.csv`, and the command `p5 <data_folder> <product_id> [store_id] [K] [max_price] [--brand <brand>] [--export <file.csv>]`. Defaults: `store_id = S001`, `K = 3`, no max price.  
+- **Output:**
+  - `QUERY` line and the full table (Sim, Stock, Adj, Final), with out-of-stock products marked;
+  - an `Excluded` line when a max price is given;
+  - Top-K with stock labels and reasons; for out-of-stock products, the other stores that have them; a note if the most similar product drops in rank because it is out of stock;
+  - `BEST SUBSTITUTE BY STORE`;
+  - with `--export`, the Top-K is also written to a CSV file (`rank,store_id,product_id,sim,stock,final`).  
+  **What this project does not do:**  
+  - P5 only reads stock for ranking. It does not classify stock alerts and does not compute orders.
+  - It does not modify `products.csv` or `inventory.csv`.
+  - It reads only `products.csv` and `inventory.csv`, no files of other projects.
 ## 5. Algorithm
 Sorting, searching
 | Task | Algorithm | Function | Why |
