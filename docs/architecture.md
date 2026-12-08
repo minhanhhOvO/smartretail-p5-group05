@@ -7,6 +7,7 @@
 ```
 main
 ├──parseArguments
+|  └──printUsage
 |  └──parsePositiveInt
 |  └──parsePositiveLongLong
 ├──loadProducts  
@@ -17,7 +18,7 @@ main
 |  └──checkInventoryLine
 |     └──parseQuantity
 |     └──hasInventoryEntry
-├──findProduct
+├──findProduct              (recursive binary search)
 ├──rankMatches
 |  └──similarity
 |  └──stockOf
@@ -28,6 +29,7 @@ main
 |     └──formatPrice
 ├──printTopK
 |     └──printOtherStores
+|        └──availableElsewhere
 |     └──printDropNote
 ├──printBestSubstitutes
 |     └──hasStore
