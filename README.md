@@ -131,7 +131,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T17 | Test cases table | `tests/test_cases.md` | Khôi | Hùng | not needed | [#35](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/35) |
 | T18 | Expected outputs and test script | `tests/expected/`, `tests/run_tests.sh` | Anh | Khôi | not needed | [#36](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/36) |
 | T19 | Architecture | `docs/architecture.md` | Hùng | Khôi | not needed | [#19](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/19), [#39](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/39), [#43](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/43)(fix) |
-| T20 | Slides | `docs/slides.pdf` | Đạt | Anh | not needed | # |
+| T20 | Slides | `docs/slides.pdf` | Đạt | Anh | not needed | [#44](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/44) |
 | T21 | Setup GitHub repo | GitHub Settings | Anh | - | not needed | - |
 | T22 | Final checklist and tag final | `git tag final` | Anh | - | not needed | - |
 | T23 | Complete README sections & final AI declaration | `README.md` | Anh | Đạt | not needed | [#10](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/10) [#40(fix)](https://github.com/minhanhhOvO/smartretail-p5-group05/pull/40) | 
@@ -151,12 +151,14 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T10 | ChatGPT | Previewing and checking errors |
 | T11 | Claude | Check error in code, pseudocode and flowchart, Provided a temporary main() to test the input |
 | T12 | Claude | Check error in code, pseudocode and flowchart, Provided a temporary main() to test the input |
+| T13 | Gemini | Check flowchart/pseudocode consistency, suggest CLI parsing & main() structure, and verify integration with T01–T12 |
 | T14 | Claude | The main and int shown part of the code |
 | T15 | ChatGPT | Ask: Empty folders didn't get added? |
 | T16 | Claude | List and distribute tasks equally among members |
 | T17 | Gemini | Double-checking 7 test cases, display table formatting |
 | T18 | Claude | Write the run_tests.sh script to test the expected outputs |
 | T19 | Claude | Ask for a general template to work with, Section 5 of the file |
+| T20 | ChatGPT, Gemini | ChatGPT: English wording, source cross-references and slide design; Gemini: review slide content and consistency with code & README |
 ### References
 
 - Project assignment: P5 - Similar Product Finder (MiiN-SmartRetail), Fundamentals of Programming (C++).
