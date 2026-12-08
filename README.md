@@ -4,12 +4,12 @@
 
 | Name | GitHub username | Role |
 |-|-|-|
-| Đặng Hoàng Minh Anh | minhanhhOvO | Leader |
-| Phan Công Tấn Đạt | phancongtandat | Member |
-| Nguyễn Minh Hùng | HungNguyen12101 | Member |
-| Đặng Anh Khôi | TonyDang08 | Member |
+| Đặng Hoàng Minh Anh | @minhanhhOvO | Leader |
+| Phan Công Tấn Đạt | @phancongtandat | Member |
+| Nguyễn Minh Hùng | @HungNguyen12101 | Member |
+| Đặng Anh Khôi | @TonyDang08 | Member |
 
-Lecturer: Lê Văn Thể - vvvanthe
+Lecturer: Dr. Lê Văn Thể - @vvvanthe
 
 ## 2. Problem specification
 Find products similar to the one a customer likes, taking in-store stock into account, and print the Top-K.
