@@ -156,7 +156,7 @@ g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p5
 | T16 | Claude | List and distribute tasks equally among members |
 | T17 | Gemini | Double-checking 7 test cases, display table formatting |
 | T18 | Claude | Write the run_tests.sh script to test the expected outputs |
-| T19 | Claude | Ask for a general template to work with |
+| T19 | Claude | Ask for a general template to work with, Section 5 of the file |
 ### References
 
 - Project assignment: P5 - Similar Product Finder (MiiN-SmartRetail), Fundamentals of Programming (C++).
