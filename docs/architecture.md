@@ -1,6 +1,6 @@
 # Architecture
 ## 1. Overall program flow
-![Overall program flow](flowcharts/T19-Overall-program-flow.drawio.png)
+![Overall program flow](images/T19-Overall-program-flow.drawio.png)
 ## 2. Flowchart and pseudocode for core function
 [T07: Similarity flowchart and pseudocode](flowcharts/T07-similarity.md)
 ## 3.Function diagram and data
